@@ -460,3 +460,4 @@ dialog h2{font-size:1.45rem}
  .sec{margin-top:14pt}.sec>h2{font-size:13pt;margin-bottom:4pt}.scores th,.scores td{padding:2.5pt 6pt}.scores tbody th a{padding:0}
  .scores tr{break-inside:avoid}.tw2,.stats>div{border-color:#999}.stats b{font-size:16pt}
 }
+.visits{text-align:center;margin:34px 0 6px;font-weight:700;color:var(--soft)}

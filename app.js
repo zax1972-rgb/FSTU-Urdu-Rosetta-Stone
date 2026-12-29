@@ -117,6 +117,27 @@ const snd = {
 for (const t of ['touchend', 'click', 'keydown']) addEventListener(t, () => snd.unlock(), { capture: true, passive: true });
 const sayB = (x, c = '') => `<button class="say ${c}" data-say="${x.a}" aria-label="Listen">${ic('say')}</button>`;
 
+/* ---------- visitors ---------- */
+// Unique visitors, through GoatCounter (no cookies, nothing personal), as on the other websites. Only on the live website.
+// A device is counted the first time it opens the site, and not again unless its browser data is cleared.
+const VIS = { gc: 'https://zax1972.goatcounter.com', path: '/FSTU-Urdu-Rosetta-Stone/unique-visitors', n: 0, mine: !!ls.get('upc:counted') };
+function drawVisits() { const e = $('#visits'), n = VIS.n && Math.max(VIS.n, +VIS.mine); if (!e) return; e.hidden = !n; if (n) e.textContent = `👁️ ${n.toLocaleString('en-GB')} unique visitor${n === 1 ? '' : 's'}`; }
+// GoatCounter keeps each answer for hours; a different start date each hour, all before this site began, gets a fresh one
+const readVisits = () => fetch(`${VIS.gc}/counter/${encodeURIComponent(VIS.path)}.json?start=2026-11-${String(new Date().getUTCHours() + 1).padStart(2, '0')}`)
+  .then(r => r.ok || r.status === 404 ? r.json() : Promise.reject()).then(j => { VIS.n = Math.max(parseInt(String(j.count || 0).replace(/\D/g, ''), 10) || 0, +VIS.mine); drawVisits(); }).catch(() => {});
+function countVisit() {
+  if (!/\.github\.io$/.test(location.hostname) || !navigator.onLine) return;
+  if (VIS.mine) return readVisits();
+  window.goatcounter = { no_onload: true, no_events: true };
+  const s = document.createElement('script'); s.async = true; s.dataset.goatcounter = VIS.gc + '/count'; s.src = 'https://gc.zgo.at/count.js';
+  s.onload = () => {
+    // no_session: pupils who share one school connection are still counted separately
+    try { const g = window.goatcounter; if (!g.filter()) { g.count({ path: VIS.path, title: 'Urdu in Pictures: unique visitors', no_session: true }); VIS.mine = true; ls.set('upc:counted', 1); } } catch {}
+    setTimeout(readVisits, 900);
+  };
+  s.onerror = readVisits; document.head.append(s);
+}
+
 /* ---------- small helpers ---------- */
 let toastT; const toast = t => { const e = $('#toast'); e.textContent = t; clearTimeout(toastT); toastT = setTimeout(() => { e.textContent = ''; }, 4600); };
 function openDlg(title, html) {
@@ -516,8 +537,9 @@ function home() {
   <div class="toc">${D.stages.map((st, i) => `<section class="stg"><header><h2>Part ${i + 1}: ${esc(st.en)}</h2>${urx(st.ur)}</header><ul>${U.filter(x => x.st === i).map(x => row(x, begun && x === u)).join('')}</ul></section>`).join('')}</div>
   <section class="sec"><h2>What the marks on the pictures mean</h2><ul class="key">
    ${[['eat@past', 'Left dot: it already happened'], ['eat@now', 'Middle dot: it is happening now'], ['eat@fut', 'Right dot: it will happen'], ['eat@habit', 'All three dots: it happens regularly'], ['book@I', 'The person in full colour is the one meant. Here, the speaker: “my book”'], ['!key', 'A cross: not, or no'], ['?house', 'A question about it'], ['near:chair', 'Hand close: this'], ['far:chair', 'Hand far away: that']].map(([p, t]) => `<li>${Pics.draw(p)}<span>${t}</span></li>`).join('')}</ul></section>
-  <section class="sec"><h2>About this course</h2><p class="note">The lessons follow the order, grammar and vocabulary of the textbook First Steps to Understanding Urdu by Hashim Mohamed. The sentences, tips, tests and stories were written for this app, so they are not from the book, and the book’s author and publisher have not checked or endorsed it.</p><p class="note">The course was written with AI and the voice is computer-made. If something sounds or reads wrong, trust your teacher.</p></section>`);
-  drawOff();
+  <section class="sec"><h2>About this course</h2><p class="note">The lessons follow the order, grammar and vocabulary of the textbook First Steps to Understanding Urdu by Hashim Mohamed. The sentences, tips, tests and stories were written for this app, so they are not from the book, and the book’s author and publisher have not checked or endorsed it.</p><p class="note">The course was written with AI and the voice is computer-made. If something sounds or reads wrong, trust your teacher.</p><p class="note">The website counts its visitors without cookies or personal details.</p></section>
+  <p class="visits" id="visits" hidden></p>`);
+  drawOff(); drawVisits();
 }
 function lesson(u) {
   const nx = acts(u).find(a => state(u, a) !== 'done');
@@ -719,6 +741,6 @@ document.addEventListener('keydown', e => {
 addEventListener('scroll', closePop, { passive: true });
 
 if (!B && 'serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
-route(); checkOff();
+route(); checkOff(); countVisit();
 window.UPC = { U, plan, testPlan, testLen, P: () => P, start, T, K: { meet, hunt, which, readPic, hearPic, hearText, match, tips, gap, build, spell, speak, story } }; // for tests
 })();

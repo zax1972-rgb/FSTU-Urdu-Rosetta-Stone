@@ -13,7 +13,7 @@ CACHE = os.path.expanduser('~/.cache/urdu-pictures-voice'); URL = 'https://githu
 import parse, phon
 INDEX = os.path.join(HERE, 'voice-index.json')
 def model():
-    out = os.path.join(CACHE, 'course.onnx')
+    out = os.path.join(CACHE, 'course-2.onnx')
     if not os.path.exists(out):
         import numpy as np, onnx; from onnx import numpy_helper as h
         os.makedirs(CACHE, exist_ok=True); got = {}
@@ -25,6 +25,7 @@ def model():
         for i in a.graph.initializer:
             x, y = h.to_array(i), b.get(i.name)
             if y is not None and y.shape == x.shape and x.dtype == np.float32 and x.size > 1: i.CopyFrom(h.from_array((.75 * x + .25 * y).astype('float32'), i.name))
+        a.graph.output.append(onnx.helper.make_tensor_value_info(next(n for n in a.graph.node if n.op_type == 'Ceil').output[0], onnx.TensorProto.FLOAT, None)) # also gives the length of each sound
         onnx.save(a, out); shutil.copy(got['ur_PK-fasih'] + '.json', out + '.json')
     try: from piper_tts import PiperVoice
     except ImportError: from piper import PiperVoice
@@ -39,13 +40,25 @@ def sounds(v, text): # the voice's own reading of a word where it agrees with th
         if t not in phon.LEX: sys.exit(f'Add "{t}" to tools/content/lexicon.txt first: the word, its roman spelling, its meaning.')
         mine = phon.ipa(phon.LEX[t][0]); own = '' if t == 'ﷺ' else ''.join(sum(v.phonemize(t), []))
         out += (' ' if out else '') + (own if own and flat(own) == flat(mine) else mine)
-    out = unicodedata.normalize('NFD', out); return out if out[-1] in '.?!' else out + '.'
+    out = re.sub('\u0303(ː?)(?=[kɡcɟʈɖtdpbs])', r'\1n', unicodedata.normalize('NFD', out)) # آنکھ and دانت: the voice says the nasal sound better as an n here
+    return out if out[-1] in '.?!' else out + '.'
+def run(v, ids, ls, ns, nw):
+    import numpy as np
+    a, d = v.session.run(None, {'input': np.array([ids], 'int64'), 'input_lengths': np.array([len(ids)], 'int64'), 'scales': np.array([ns, ls, nw], 'float32')})
+    return np.asarray(a, 'float32').ravel(), np.asarray(d).ravel()
+def word(v, ph): # a word on its own comes out drawn out, so it is said three times in a row and the middle one is kept
+    import numpy as np
+    m, ids, tag = v.config.phoneme_id_map, [], []
+    for s, k in [('^', 9)] + [(c, k) for k in range(3) for c in list(ph) + [(k, ', ')] for c, k in ([(c, k)] if isinstance(c, str) else [(x, 10 + c[0]) for x in c[1]] if c[0] < 2 else [('.', 12)])] + [('$', 9)]:
+        if s in m: ids += list(m[s]) + ([] if s == '$' else list(m['_'])); tag += [k] * (len(ids) - len(tag))
+    a, d = run(v, ids, 1.05, .4, .45); hop = len(a) / d.sum(); e = np.concatenate([[0], np.cumsum(d)]) * hop; at = lambda k: [i for i, x in enumerate(tag) if x == k]
+    def quiet(lo, hi): # the quietest moment in the pause
+        lo, hi = int(max(0, lo)), int(min(len(a), hi)); return (lo + hi) // 2 if hi - lo < 440 else lo + 110 * int(np.argmin([abs(a[i:i + 220]).mean() for i in range(lo, hi - 220, 110)])) + 110
+    one = at(1); return a[quiet(e[at(10)[0]], e[one[0]] + 200):quiet(e[one[-1] + 1] - 200, e[at(11)[-1] + 1])]
 def record(v, text):
     import numpy as np
-    try: from piper_tts import SynthesisConfig
-    except ImportError: from piper import SynthesisConfig
-    a = v.phoneme_ids_to_audio(v.phonemes_to_ids(list(sounds(v, text))), SynthesisConfig(length_scale=1.16 if ' ' in text else 1.25, noise_scale=.45, noise_w_scale=.5))
-    a = np.asarray(a[0] if isinstance(a, tuple) else a, dtype='float32'); i = np.where(abs(a) > abs(a).max() * .012)[0]; a = a[max(0, i[0] - 1300):i[-1] + 2600]
+    ph = sounds(v, text); a = run(v, v.phonemes_to_ids(list(ph)), 1.16, .45, .5)[0] if ' ' in text else word(v, ph.rstrip('.?!'))
+    i = np.where(abs(a) > abs(a).max() * .012)[0]; a = a[max(0, i[0] - 1300):i[-1] + 2600]
     a = np.concatenate([np.zeros(1100, 'float32'), a, np.zeros(1700, 'float32')])
     return subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', '22050', '-ac', '1', '-i', '-', '-af', 'highpass=f=65,treble=g=2.5:f=3800,dynaudnorm=f=250:g=5:p=0.85:m=6,alimiter=limit=0.93', '-c:a', 'libmp3lame', '-b:a', '40k', '-f', 'mp3', '-'], input=a.tobytes(), capture_output=True, check=True).stdout
 def keep(index, text, mp3):
