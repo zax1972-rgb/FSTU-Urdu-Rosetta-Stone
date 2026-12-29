@@ -158,10 +158,12 @@ const setFoot = (cls, html = '', btn = '') => { foot.className = 'foot ' + cls; 
 const pressed = () => new Promise(f => { foot.onclick = e => { if (e.target.closest('[data-next]')) { foot.onclick = null; f(); } }; });
 const praise = () => ['Yes', 'Right', 'Well done', 'Correct'][Math.random() * 4 | 0];
 const back = x => `<b class="ur" lang="ur" dir="rtl" style="font-size:1.25rem;line-height:1.9;font-weight:400">${words(x.u)}</b>${ro(x)} ${en(x)}`;
-// Shows the answer, says it, and moves on by itself; the button moves on sooner
+// Nothing moves on by itself once an answer is showing: it stays until the student presses Next
+async function next() { const go = pressed(); $('[data-next]', foot).focus({ preventScroll: true }); await go; snd.stop(); }
+// Shows the answer, says it, and waits for Next
 async function settle(x, first, sayIt = true) {
   const me = run; setFoot(first ? 'good' : '', back(x), 'Next');
-  const go = pressed(); await Promise.race([go, (async () => { if (sayIt) await snd.play(x.a); await wait(prefs.en ? 1100 : 500); })()]);
+  if (sayIt) snd.play(x.a); await next();
   return me === run;
 }
 const picCard = (x, i, cap = '') => `<button class="card" data-i="${i}" data-k="${i + 1}">${pic(x)}${cap ? `<span class="cap">${cap}</span>` : '<span class="cap"></span>'}</button>`;
@@ -204,7 +206,7 @@ const hunt = (xs, text = true) => async () => {
     const first = await choose('.card', b => show[b.dataset.i] === x, n => { grade(x, false); snd.play(x.a, $('.prompt .say', stage)); if (n > 1) $$('.card', stage)[show.indexOf(x)].classList.add('sel'); });
     if (me !== run) return; ok += first;
     const c = $$('.card', stage)[show.indexOf(x)]; c.classList.remove('sel'); $('.cap', c).innerHTML = capOf(x);
-    setFoot(first ? 'good' : '', back(x)); await wait(x.t === 's' ? 1500 : 950); if (me !== run) return;
+    if (!await settle(x, first, false)) return;
   }
   return { ok, of: order.length };
 };
@@ -252,7 +254,7 @@ const match = xs => async () => {
       else { missed.add(x); grade(x, false); mark(c, false); }
     };
   });
-  if (me !== run) return; setFoot('good', `<b>${praise()}</b>`, 'Next'); await Promise.race([pressed(), wait(1500)]); return { ok, of: xs.length };
+  if (me !== run) return; setFoot('good', `<b>${praise()}</b>`, 'Next'); await next(); return { ok, of: xs.length };
 };
 /* grammar */
 const tips = u => async () => {
@@ -266,7 +268,7 @@ const gap = x => async () => {
   const first = await choose('.opt', b => op[b.dataset.i] === x.o[0], (n, b) => { b.disabled = true; });
   if (me !== run) return; const s = $('.slot', stage); s.textContent = x.o[0]; s.classList.add('good');
   setFoot(first ? 'good' : '', first ? `<b>${praise()}</b>` : `<b>The answer is ${urx(x.o[0])}</b>`, 'Next');
-  await Promise.race([pressed(), snd.play(x.a).then(() => wait(first ? 700 : 1600))]); return { ok: +first, of: 1 };
+  snd.play(x.a); await next(); return { ok: +first, of: 1 };
 };
 /* writing */
 const orders = t => { const o = [t.join(' ')]; t.forEach((w, i) => { if (w === 'اور' && i && i < t.length - 1) { const c = [...t]; [c[i - 1], c[i + 1]] = [c[i + 1], c[i - 1]]; o.push(c.join(' ')); } }); return o; };
