@@ -33,6 +33,7 @@ The lessons follow the order, grammar and vocabulary of the textbook *First Step
 | A sentence, word, tip or story | Edit `tools/content/c1.txt` to `c4.txt` |
 | How a word is said, or its meaning | Edit `tools/content/lexicon.txt` |
 | A picture | Put a square `.webp` in `pics/` and use its name in the lesson file |
+| A number, clock, day, price or place picture | Use its code in the lesson file, such as `clk:6:20` or `num:15`, then run `python3 tools/cards.py` to make it |
 | A recording | `python3 tools/voice.py --use my-recording.mp3 "گھر"` uses your own recording for that word or sentence |
 
 Then run `python3 tools/voice.py` (records anything new) and `python3 tools/build.py` (writes `course.js`, `files.json` and the one-file copy).
@@ -50,6 +51,7 @@ The picture codes, such as `eat@past` or `boy*3`, are listed at the top of `pics
 
 ## Credits
 
-- Pictures: mostly from the [K2S-Arabic](https://github.com/zax1972-rgb/K2S-Arabic) site; symbols from Microsoft [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT)
+- Pictures: mostly from the [K2S-Arabic](https://github.com/zax1972-rgb/K2S-Arabic) site. The rest were painted to match them with Stability AI's [SDXL-Turbo](https://huggingface.co/stabilityai/sdxl-turbo) picture model, which has its own licence: check it before any commercial use
+- Lettering on the number, clock and calendar pictures: Baloo 2, Baloo Bhaijaan 2 and Noto Nastaliq Urdu, under the SIL Open Font License
 - Voice: a mix of the [Piper](https://github.com/OHF-Voice/piper1-gpl) voices `hi_IN-rohan` (trained on the IIT Madras [Indic TTS](https://www.iitm.ac.in/donlab/indictts/database) recordings) and `ur_PK-fasih` (MIT)
 - Fonts: Noto Nastaliq Urdu and Alegreya Sans, under the [SIL Open Font License](fonts/OFL.txt)

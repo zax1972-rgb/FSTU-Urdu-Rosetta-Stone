@@ -117,7 +117,7 @@ S استاد کمرے میں [ہیں|ہے|ہو]۔=The teacher is in the room.=mt
 S امام صاحب مسجد میں [ہیں|ہے|ہوں]۔=The imam is in the mosque.=imam+masjid
 S احمد [کے|کا|کی] والد ڈاکٹر ہیں۔=Ahmad's father is a doctor.=boy+mdoctor
 S میری والدہ گھر میں [ہیں|ہے|ہو]۔=My mother is at home.=mother+house
-S [میرے|میرا|میری] دادا بیمار تھے۔=My grandfather was ill.=grandfather+🤒@past
+S [میرے|میرا|میری] دادا بیمار تھے۔=My grandfather was ill.=gfsick@past
 S دادی جان [خوش|خوشی|خالی] ہیں۔=Grandmother is happy.=grandmother
 S نانا جان ہسپتال میں [تھے|تھا|ہے]۔=Grandfather was in the hospital.=grandfather+hospital@past
 S آپ کیسے [ہیں|ہو|ہے]؟ مَیں ٹھیک ہوں۔=How are you? I am well.=greet
@@ -149,7 +149,7 @@ S چیتا [سب|بہت|کچھ] سے تیز ہے۔=The cheetah is the fastest.=f
 S پہاڑ گھر سے [اونچا|چھوٹا|تیز] ہے۔=The mountain is higher than the house.=mountain>house
 S شہد دودھ سے [میٹھا|ٹھنڈا|سفید] ہے۔=Honey is sweeter than milk.=honey>milk
 S میری بہن مجھ [سے|کو|کا] بڑی ہے۔=My sister is older than me.=sister>boy
-S اللہ سب سے [بڑا|بڑی|بڑے] ہے۔=Allah is the greatest.=txt:اللہ
+S اللہ سب سے [بڑا|بڑی|بڑے] ہے۔=Allah is the greatest.=allah
 # Actions|افعال
 == 18|Verbs: what people do|فعل حال
 T Every verb ends in **نا**. Remove it and add **تا** (he), **تی** (she) or **تے** (they, or respect): کھانا ← **کھاتا ہے**.
@@ -221,7 +221,7 @@ W اُنہیں=them=pro:they
 W اپنا=one's own=box@he
 W گود=lap=busy
 W بھیڑ=sheep=sheep
-W چمچ=spoon=🥄
+W چمچ=spoon=spoon
 W ہمیشہ=always=sunrise@habit
 W روکنا=to stop=stop
 W ڈانٹنا=to scold=scold

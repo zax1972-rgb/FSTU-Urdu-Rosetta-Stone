@@ -10,7 +10,7 @@ rd = lambda f, m='r': open(f, m, **({} if 'b' in m else {'encoding': 'utf-8'})).
 sha = lambda b, n=8: hashlib.sha1(b).hexdigest()[:n]
 voice = json.loads(rd(p('tools', 'voice-index.json')))          # Urdu text -> recording
 clean = lambda t: re.sub('[⟦⟧]', '', t)
-emo = json.loads(rd(p('tools', 'emoji.json')))
+assert not parse.nocard, ('run  python3 tools/cards.py  first, to make', parse.nocard)
 assert not parse.bad, ('pictures missing from pics/', parse.bad)
 units, lost = [], []
 def rec(t):
@@ -23,7 +23,7 @@ for u in parse.units:
 lex = {t: [phon.disp(r), g, voice.get(t, '')] for t, (r, g) in phon.LEX.items()}
 if lost: print('No recording yet for:', lost)
 # pictures that are really used
-need = {'e-1f447', 'e-1f4cd', 'e-1f552', 'e-1f4a1', 'e-1f464', 'e-1f449', 'e-1f6e0', 'e-1f522', 'eat', 'key', 'house', 'chair', 'book'} | parse.pics | {'e-' + emo[e] for e in parse.emo}
+need = {'eat', 'key', 'house', 'chair', 'book', 'pro-i', 'hand-down', 'meadow'} | parse.pics   # the first few are used on the home page
 gone = [n for n in need if not os.path.exists(p('pics', n + '.webp'))]; assert not gone, gone
 for f in os.listdir(p('pics')):
     if f[:-5] not in need: os.remove(p('pics', f))
@@ -33,7 +33,7 @@ for f in os.listdir(p('audio')):
     if f[:-4] not in used: os.remove(p('audio', f))
 files = [[f'pics/{n}.webp?{h}', os.path.getsize(p('pics', n + '.webp'))] for n, h in ph.items()] + [[f'audio/{a}.mp3', os.path.getsize(p('audio', a + '.mp3'))] for a in sorted(used)]
 total = sum(n for _, n in files)
-course = {'stages': parse.stages, 'units': units, 'lex': lex, 'emo': emo, 'ph': ph, 'bytes': total, 'single': 0}
+course = {'stages': parse.stages, 'units': units, 'lex': lex, 'ph': ph, 'bytes': total, 'single': 0}
 js = lambda c: '/* Written by tools/build.py from tools/content. Change the content there, not here. */\nwindow.COURSE = ' + json.dumps(c, ensure_ascii=False, separators=(',', ':')) + ';\n'
 # one file that holds everything, for a computer or USB stick
 html, css = rd(p('index.html')), rd(p('style.css'))

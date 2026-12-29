@@ -2,15 +2,15 @@
 == 31|Should, can, want, must|چاہیے، سکنا، چاہنا، پڑنا
 T **چاہیے** should: **تمہیں سونا چاہیے**. **سکنا** can: **مَیں تیر سکتا ہوں**. **چاہنا** want: **وہ جانا چاہتا ہے**.
 T **لگنا** starts: **بارش ہونے لگی**. **چکنا** already done: **وہ کھا چکا ہے**. **پڑنا** must: **مجھے جانا پڑے گا**. **دینا** let: **مجھے جانے دو**.
-W چاہیے=should=❗
+W چاہیے=should=advice
 W سکنا=can, be able=strong
 W چاہنا=to want=thirsty
 W چکنا=to have already done=winner@past
 W لگنا=to begin=rain@now
 W پیدل=on foot=gwalk
 W لانا=to bring=carry
-W باندھنا=to tie=🪢
-W بھروسہ کرنا=to trust=🤝
+W باندھنا=to tie=tie
+W بھروسہ کرنا=to trust=trust
 W وقت=time=watch
 W پیغام=message=letter
 S تمہیں روزانہ پانی [پینا|پینے|پیتا] چاہیے۔=You should drink water every day.=drink@you
@@ -27,20 +27,20 @@ S بچے نے رونا [بند|شروع سے|پیدل] کر دیا۔=The child s
 == 32|Passive, and may|مجہول اور مضارع
 T When the doer is not named, use the past form plus **جانا**: **کتاب پڑھی جاتی ہے**, the book is read. **آم کھائے گئے**, the mangoes were eaten.
 T The "may" form drops **گا** from the future: **شاید وہ آئے**, perhaps he may come.
-W شاید=perhaps=🤔
-W شروع=beginning, start=🏁
+W شاید=perhaps=perhaps
+W شروع=beginning, start=start
 W معافی=forgiveness=dua
 W خادم=servant=volunteer
-W خواہش=wish=💭
-W سزا=punishment=⚖️
-W آم=mango=🥭
+W خواہش=wish=wish
+W سزا=punishment=punish
+W آم=mango=mango
 W پاکستان=Pakistan=pakistani
 W زبان=language, tongue=language
 W بولا جاتا ہے=is spoken=speak
 W پیا جاتا ہے=is drunk=tea
 S یہاں اردو [بولی|بولا|بولے] جاتی ہے۔=Urdu is spoken here.=speak
 S پاکستان میں چائے بہت [پی|پیا|پیے] جاتی ہے۔=In Pakistan a lot of tea is drunk.=pakistani+tea
-S آم گرمی میں کھائے [جاتے|جاتا|جاتی] ہیں۔=Mangoes are eaten in summer.=🥭
+S آم گرمی میں کھائے [جاتے|جاتا|جاتی] ہیں۔=Mangoes are eaten in summer.=mango+sun
 S یہ مسجد ایک سال میں [بنائی|بنایا|بنائے] گئی۔=This mosque was built in one year.=masjid
 S دروازہ بند کِیا [گیا|گئی|گئے]۔=The door was closed.=closed@past
 S کتاب پڑھی [جائے گی|جائے گا|جاتا ہے]۔=The book will be read.=book@fut
@@ -52,8 +52,8 @@ S خط کل بھیجا [گیا|گئی|گئے] تھا۔=The letter was sent yeste
 T Some verbs treat the person as the receiver, marked with **کو**: **مجھے معلوم ہے** I know, **اُسے اردو آتی ہے** he knows Urdu, **مجھے بھوک لگی ہے** I feel hungry.
 T Pairs of verbs add colour: **کھا لینا** eat up, **بیٹھ جانا** sit down, **سو جانا** fall asleep, **پھینک دینا** throw away.
 W معلوم ہونا=to know=clever
-W پسند آنا=to be liked=👍
-W یاد آنا=to remember=🧠
+W پسند آنا=to be liked=icecream
+W یاد آنا=to remember=remember
 W بھوک لگنا=to feel hungry=hungry
 W پیاس لگنا=to feel thirsty=thirsty
 W سردی لگنا=to feel cold=cold
@@ -84,7 +84,7 @@ W یہاں=here=near:tree
 W تازہ=fresh=lettuce
 W پرنسپل=principal=headteacher
 W سایہ=shade=shade
-W جیل=jail=⛓️
+W جیل=jail=jail
 W قریب=near=pos:near
 W کمپنی=company=work
 S جو لڑکا [محنت|سردی|بارش] کرتا ہے وہ کامیاب ہوتا ہے۔=The boy who works hard succeeds.=hardworking+winner
@@ -100,14 +100,14 @@ S جو جانور سب سے لمبا ہے وہ [زرافہ|چوہا|بلی] ہے
 == 35|Joining sentences|جملے ملانا
 T Join two actions by one person with the stem plus **کر**: **وہ وضو کر کے نماز پڑھتا ہے**, he makes wudu and prays. After کرنا use **کر کے**.
 T Other joiners: **اِس لیے** so, **پھر** then, **یا** or, **کیونکہ** because.
-W اِس لیے=so, therefore=➡️
+W اِس لیے=so, therefore=arrow
 W کیونکہ=because=q:why
-W پھر=then=⏭️
-W یا=or=🔀
+W پھر=then=then
+W یا=or=?apple+orange
 W نتیجہ=result=test
-W لاپرواہی=carelessness=🤷
-W بہانہ=excuse=🙄
-W خطرہ=danger=⚠️
+W لاپرواہی=carelessness=spill
+W بہانہ=excuse=excuse
+W خطرہ=danger=danger
 W بدلنا=to change=dressed
 W نہانا=to bathe=bath
 S لڑکا [نہا|نہانا|نہاتا] کر کپڑے پہنتا ہے۔=The boy bathes and then gets dressed.=bath+dressed
@@ -123,15 +123,15 @@ S دکان جا کر روٹی [لاؤ|سوؤ|پڑھو]۔=Go to the shop and brin
 == 36|Conditions: if and then|شرط
 T **اگر** (if) starts the condition and **تو** starts the result: **اگر بارش ہوئی تو ہم گھر میں رہیں گے**.
 T For something that did not happen, both halves take the **تا** ending: **اگر وہ پڑھتا تو کامیاب ہوتا**, if he had studied he would have succeeded.
-W اگر=if=🔀
-W تو=then=➡️
-W ورنہ=otherwise=⚠️
-W ناکام=unsuccessful=☹️
-W بچنا=to be saved, avoid=🛟
-W موقع=chance=🎯
+W اگر=if=twoways
+W تو=then=arrow
+W ورنہ=otherwise=warn
+W ناکام=unsuccessful=fail
+W بچنا=to be saved, avoid=lifebuoy
+W موقع=chance=chance
 W صحت مند=healthy=healthy
-W نقصان=harm, loss=📉
-W فائدہ=benefit=📈
+W نقصان=harm, loss=loss
+W فائدہ=benefit=profit
 S [اگر|تو|یا] بارش ہوئی تو ہم گھر میں رہیں گے۔=If it rains, we will stay at home.=rain+house
 S اگر تم محنت کرو گے [تو|اگر|یا] کامیاب ہو گے۔=If you work hard, you will succeed.=hardworking+winner
 S اگر بھوک لگی ہے تو سیب [کھاؤ|پیو|پڑھو]۔=If you are hungry, eat an apple.=hungry+apple
@@ -174,13 +174,13 @@ W سوتا ہوا=sleeping=asleep
 W چلتی ہوئی=moving=train
 W بیٹھا ہوا=seated=sitting
 W کھڑا ہوا=standing=standing
-W بھولنا=to forget=❓
+W بھولنا=to forget=forget
 W کانپنا=to shiver=cold
-W رومال=handkerchief=🤧
+W رومال=handkerchief=hanky
 S لڑکا [ہنستے|ہنسنا|ہنسا] ہوئے آیا۔=The boy came laughing.=laugh@past
 S بچہ [روتے|رونا|رویا] ہوئے گھر آیا۔=The child came home crying.=cry@past
 S لڑکا [دوڑتے|سوتے|پیتے] ہوئے سکول گیا۔=The boy went to school running.=runner@past
-S چلتی [ہوئی|ہوا|ہوئے] گاڑی سے دور رہو۔=Stay away from a moving car.=car+⚠️
+S چلتی [ہوئی|ہوا|ہوئے] گاڑی سے دور رہو۔=Stay away from a moving car.=car+danger
 S لڑکا کرسی پر [بیٹھا|بیٹھی|بیٹھے] ہوا ہے۔=The boy is seated on the chair.=sitting
 S [سوتے|سوتا|سویا] ہوئے بچے کو مت جگاؤ۔=Do not wake the sleeping child.=asleep+quiet
 S لڑکی مسکراتے [ہوئے|ہوا|ہوئی] تحفہ دیتی ہے۔=The girl gives a gift smiling.=girl+gift
@@ -193,8 +193,8 @@ S اُسے اپنی تیزی پر بہت فخر تھا۔=He was very proud of hi
 S وہ کچھوے کو دیکھ کر ہنستا تھا کیونکہ کچھوا آہستہ چلتا تھا۔=He used to see the tortoise and laugh, because the tortoise walked slowly.=rabbit+laugh+tortoise
 S ایک دن کچھوے نے کہا: آؤ، ہم دوڑ لگائیں۔=One day the tortoise said: Come, let us have a race.=tortoise+speak
 S خرگوش تیزی سے دوڑا اور بہت آگے نکل گیا۔=The hare ran fast and went far ahead.=rabbit+road
-S اُس نے سوچا: کچھوا بہت دور ہے، مَیں سو سکتا ہوں۔=He thought: the tortoise is very far away, I can sleep.=rabbit+🤔
+S اُس نے سوچا: کچھوا بہت دور ہے، مَیں سو سکتا ہوں۔=He thought: the tortoise is very far away, I can sleep.=rabbitthink
 S وہ درخت کے سائے میں سو گیا۔=He fell asleep in the shade of a tree.=rabbit+shade
 S کچھوا آہستہ آہستہ چلتا رہا اور نہیں رکا۔=The tortoise kept walking slowly and did not stop.=tortoise+road
-S جب خرگوش جاگا تو کچھوا جیت چکا تھا۔=When the hare woke up, the tortoise had already won.=tortoise+🥇
+S جب خرگوش جاگا تو کچھوا جیت چکا تھا۔=When the hare woke up, the tortoise had already won.=tortoisewin
 S جو محنت کرتا رہتا ہے وہ کامیاب ہوتا ہے۔=Whoever keeps working hard succeeds.=winner

@@ -26,21 +26,28 @@ def split_pic(p):
     for x in parts:
         x=re.sub(r'^[!?]+','',x);x=re.sub(r'^(near|far):','',x);x=re.sub(r'\*\d+$','',x);x=re.sub(r'^[!?]+','',x);out.append(x)
     return out,bad
-pics=set();emo=set();bad=set()
+CARD=r'^(num|clk|cal|day|pos|pro|q|tag):'
+def name(x): return re.sub('[: ]','',x.replace(':','-',1)).lower() if re.match(CARD,x) else x   # picture code -> file name in pics/
+pics=set();bad=set();nocard=set()   # used, missing paintings, and cards that tools/cards.py can make
+def use(x):
+    n=name(x)
+    if n in have: pics.add(n)
+    elif re.match(CARD,x) or n in('hand-down','meadow','danger','forbidden','then','allah'): nocard.add(x)
+    else: bad.add(x)
 for u in units:
     for k in 'ws':
         seen={}
         for it in u[k]:
-            for x in split_pic(it['p'])[0]:
-                if re.match(r'^(num|clk|cal|day|pos|pro|q|tag|txt):',x): continue
-                if x in have: pics.add(x)
-                elif re.search(r'[a-zA-Z]',x): bad.add(x)
-                else: emo.add(x)
+            xs,who=split_pic(it['p'])
+            for x in xs: use(x)
+            if who in('I','we','you','aap','he','they'): use('pro:'+who)
+            if re.search('near:|far:',it['p']): use('hand-down')
+            if 'far:' in it['p']: use('meadow')
             if it['p'] in seen and u['id'][0]!='S': print('DUP',u['id'],k,it['p'],it['u'],'|',seen[it['p']])
             seen[it['p']]=it['u']
 def toks(s): return [t for t in re.sub(r'[⟦⟧۔؟،!:()]',' ',s).split() if t]
 if __name__=='__main__':
-    print('missing',bad);print(len(units),'units',sum(len(u['w'])for u in units),'w',sum(len(u['s'])for u in units),'s',len(pics),'pics',len(emo),''.join(sorted(emo)))
+    print('missing',bad,'cards to make',nocard);print(len(units),'units',sum(len(u['w'])for u in units),'w',sum(len(u['s'])for u in units),'s',len(pics),'pics')
     c=collections.Counter()
     for u in units:
         for it in u['w']+u['s']:

@@ -293,7 +293,7 @@ W میرا=my=pro:I
 W ہمارا=our=pro:we
 W تمہارا=your=pro:you
 W آنکھ=eye=eye
-W کان=ear=👂
+W کان=ear=ear
 W ہاتھ=hand=hand
 W پاؤں=foot=foot
 W دل=heart=heart
@@ -312,12 +312,12 @@ S یہ [آپ|تم|مَیں] کی گاڑی ہے۔=This is your car.=car@aap
 S [میرے|میرا|میری] ہاتھ صاف ہیں۔=My hands are clean.=hand*2@I
 S یہ تحفہ [تمہارے|تمہارا|تمہاری] لیے ہے۔=This gift is for you.=gift@you
 S بلی [میرے|میرا|میری] ساتھ ہے۔=The cat is with me.=cat@I
-S اُس کی آنکھیں [نیلی|نیلا|نیلے] ہیں۔=His eyes are blue.=blue+eye
+S اُس کی آنکھیں [نیلی|نیلا|نیلے] ہیں۔=His eyes are blue.=blueeye
 == 12|To have|پاس ہونا
 T For things you own use **کے پاس**: **میرے پاس گاڑی ہے** is "near me a car is", so "I have a car".
 T For family, body parts and property use **کا، کی، کے**: **میرے دو بھائی ہیں**. For feelings and illness use **کو**: **احمد کو بخار ہے**.
-W بخار=fever=🤒
-W زکام=a cold=🤧
+W بخار=fever=fever
+W زکام=a cold=nosecold
 W درد=pain=pain
 W ضرورت=need=thirsty+water
 W شوق=keen interest=read
@@ -327,7 +327,7 @@ W پڑوسی=neighbour=mneighbour
 W والدین=parents=parents
 W کتنا=how much=q:howmuch
 W سال=year=q:when
-W عُمر=age=🎂
+W عُمر=age=age
 W روپے=rupees=tag:Rs
 S میرے [پاس|لیے|ساتھ] سائیکل ہے۔=I have a bicycle.=bike@I
 S احمد کے پاس گھڑی [ہے|ہوں|ہیں]۔=Ahmad has a watch.=man+watch
@@ -336,7 +336,7 @@ S اُس کے پاس پیسے [نہیں|کیا|اور] ہیں۔=He does not have
 S لڑکے [کو|کے پاس|کا] بخار ہے۔=The boy has a fever.=sick
 S بچے [کو|کی|پر] ڈر ہے۔=The child has a fear.=scared
 S میرے [دو|پاس|کو] بھائی ہیں۔=I have two brothers.=brother*2@I
-S تمہاری عُمر [کتنی|کتنا|کتنے] ہے؟=How old are you?=?🎂
+S تمہاری عُمر [کتنی|کتنا|کتنے] ہے؟=How old are you?=?age
 S زینب پانچ سال [کی|کا|کو] ہے۔=Zainab is five years old.=girl+num:5
 S یہ کتاب [کتنے|کتنی|کتنا] کی ہے؟=How much is this book?=?book
 S یہ کتاب دس روپے [کی|کا|کو] ہے۔=This book is ten rupees.=book+tag:Rs 10

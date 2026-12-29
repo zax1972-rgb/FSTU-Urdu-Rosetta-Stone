@@ -9,7 +9,7 @@ W ڈھونڈنا=to search for=discover
 W پکڑنا=to catch=catch
 W بھاگنا=to run (away)=runner
 W توڑنا=to break=break
-W پسند کرنا=to like=like
+W پسند کرنا=to like=loveheart
 W پتنگ=kite=kite
 W بچپن=childhood=swing
 S بادشاہ محل میں رہتا [تھا|ہے|ہوگا]۔=The king used to live in a palace.=king+palace@past
@@ -26,7 +26,7 @@ S وہ دودھ نہیں [پیتا|پیتی|پیتے] تھا۔=He did not use to
 T For what is happening right now, take off **نا** and add **رہا ہے** (he), **رہی ہے** (she) or **رہے ہیں** (they): **لڑکا کھا رہا ہے**.
 W سبزی=vegetable=lettuce
 W پھول=flower=flower
-W دانت=tooth=🦷
+W دانت=tooth=tooth
 W دوڑنا=to run=runner
 W بنانا=to make=build
 W گرنا=to fall=fall
@@ -57,7 +57,7 @@ W ابلنا=to boil=soup
 W ساتھی=companion, friend=twins
 W لگانا=to plant, put on=plant
 W ٹھیک کرنا=to mend=repair
-W چھینکنا=to sneeze=🤧
+W چھینکنا=to sneeze=sneeze
 W خاموش=quiet=quiet
 S لڑکا سو رہا [تھا|ہے|ہوگا]۔=The boy was sleeping.=asleep@past
 S لڑکی پڑھ رہی [تھی|تھا|تھے]۔=The girl was reading.=clevergirl@past
@@ -68,7 +68,7 @@ S بارش ہو رہی [تھی|تھا|تھے]۔=It was raining.=rain@past
 S لڑکے درخت [لگا|سن|پی] رہے تھے۔=The boys were planting trees.=plant*2@past
 S لڑکا پانی میں [تیر|اڑ|لکھ] رہا تھا۔=The boy was swimming in the water.=swimmer@past
 S شوربا [ابل|سو|دوڑ] رہا تھا۔=The soup was boiling.=soup@past
-S بچہ چھینک [رہا|رہی|رہے] تھا۔=The child was sneezing.=🤧@past
+S بچہ چھینک [رہا|رہی|رہے] تھا۔=The child was sneezing.=sneeze@past
 == 26|Future: will do|کرے گا، کرے گی
 T Take off **نا** and add **ے گا** (he), **ے گی** (she), **یں گے** (they or respect), **وں گا** (I): **وہ آئے گا**.
 T **والا** also shows something about to happen: **وہ آنے والا ہے**, he is about to come.
@@ -130,7 +130,7 @@ W دیکھا=saw=see@past
 W گرا=fell=fall@past
 W یتیم=orphan=orphan
 W قمیض=shirt=shirt
-W توڑا=broke=🏺
+W توڑا=broke=broken
 W پالنا=to raise, bring up=zookeeper
 S لڑکا گھر [آیا|آئی|آئے]۔=The boy came home.=return@past
 S لڑکی سکول [گئی|گیا|گئے]۔=The girl went to school.=schoolgirl@past
@@ -149,7 +149,7 @@ W آیا ہے=has come=guest@now
 W آیا تھا=had come=guest@past
 W کس نے=who (did)=q:who
 W کھو گیا=got lost=lost
-W ٹوٹ گیا=broke=🏺
+W ٹوٹ گیا=broke=brokenpot
 W چیز=thing=box
 W برتن=dish, pot=plate
 W خبر=news=magazine
@@ -158,7 +158,7 @@ S مہمان [آیا|آئی|آئے] ہے۔=The guest has come.=guest@now
 S مہمان کل آیا [تھا|ہے|ہوگا]۔=The guest had come yesterday.=guest@past
 S لڑکے نے کھانا کھایا [ہے|ہوں|تھی]۔=The boy has eaten the food.=eat@now
 S بچہ سو [گیا|گئی|گئے] ہے۔=The child has gone to sleep.=asleep@now
-S یہ برتن [کس|کون|کیا] نے توڑا؟=Who broke this dish?=?break
+S یہ برتن [کس|کون|کیا] نے توڑا؟=Who broke this dish?=?dish
 S میری چابی کھو [گئی|گیا|گئے] ہے۔=My key has got lost.=!key@I
 S استاد نے سوال پوچھا [تھا|تھی|تھے]۔=The teacher had asked a question.=explain@past
 S ہم نے مکہ [دیکھا|دیکھی|دیکھے] ہے۔=We have seen Makkah.=makkah@we
@@ -187,18 +187,18 @@ T The **نا** form can be a noun: **سچ بولنا اچھا ہے**, telling th
 T Before **سے پہلے، کے بعد، کے لیے** it becomes **نے**: **کھانے سے پہلے**, before eating.
 W سے پہلے=before=clock@past
 W کے بعد=after=clock@fut
-W کے لیے=for, in order to=🎯
-W سچ=truth=✅
-W دھوکہ=deception=🎭
-W گناہ=sin=❌
-W حرام=forbidden=🚫
-W خطرناک=dangerous=⚠️
-W ضروری=necessary=❗
-W سوچنا=to think=🤔
+W کے لیے=for, in order to=reach
+W سچ=truth=honest
+W دھوکہ=deception=fox
+W گناہ=sin=thief
+W حرام=forbidden=forbidden
+W خطرناک=dangerous=crocodile+danger
+W ضروری=necessary=must
+W سوچنا=to think=think
 W وضو=wudu=wudhu
 S نماز پڑھنا [ضروری|حرام|خالی] ہے۔=Praying is necessary.=prayer
-S دھوکہ دینا [گناہ|سچ|آسان] ہے۔=Deceiving is a sin.=🎭
-S سڑک پر کھیلنا [خطرناک|مزیدار|میٹھا] ہے۔=Playing on the road is dangerous.=road+⚠️
+S دھوکہ دینا [گناہ|سچ|آسان] ہے۔=Deceiving is a sin.=fox+forbidden
+S سڑک پر کھیلنا [خطرناک|مزیدار|میٹھا] ہے۔=Playing on the road is dangerous.=road+danger
 S کھانے سے [پہلے|بعد|لیے] ہاتھ دھوؤ۔=Wash your hands before eating.=wash
 S کھانے کے [بعد|پہلے|نیچے] ہم چائے پیتے ہیں۔=After eating we drink tea.=tea
 S نماز [سے|کو|کا] پہلے وضو کرو۔=Make wudu before the prayer.=wudhu
