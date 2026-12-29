@@ -4,7 +4,10 @@ Learn Urdu by seeing, hearing and saying it: 38 lessons and 4 short stories, wit
 
 **Open it:** https://zax1972-rgb.github.io/FSTU-Urdu-Rosetta-Stone/
 
-Each lesson has six steps: **Pictures, Listening, Reading, Grammar, Writing and Speaking**. Words you have met come back in **Review** just before you would forget them.
+- **Contents** is the home page. It lists every lesson with its progress and test score.
+- **Each lesson** has six steps (Pictures, Listening, Reading, Grammar, Writing and Speaking) and ends with a **test** on all its words and grammar. The pass mark is 80%.
+- **Flashcards** cover the words, sentences and grammar of any lesson, and the mistakes from your last test.
+- **My scores** is the student's panel: the score for every lesson, split into words and grammar. Several students can share one device, each with their own scores.
 
 ## Switch the site on (once)
 
@@ -17,7 +20,7 @@ Press **Download for offline use** on the home page. Do this once on each device
 - **iPhone or iPad:** first tap Share, then **Add to Home Screen**. Open it from there, then press the download button.
 - **Computer or USB stick:** **Save it as one file** gives you `Urdu-in-Pictures.html`, which holds the whole course and opens in any browser.
 
-Progress is kept on the device only. To move it, press **Aa**, then **Save a copy**, and load that file on the other device.
+Progress and scores are kept on the device only, so a teacher cannot see them from another device. To move them, press **Aa**, then **Save a copy**, and load that file on the other device. **My scores** can also be printed or saved as a PDF.
 
 ## What it is based on
 

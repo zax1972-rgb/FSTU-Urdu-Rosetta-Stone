@@ -73,9 +73,9 @@ const QE = { where: '1f4cd', when: '1f552', why: '1f4a1', who: '1f464', whom: '1
 const TIME = { past: [1, 0, 0], now: [0, 1, 0], fut: [0, 0, 1], habit: [1, 1, 1] };
 const time = m => `<svg class="tm" viewBox="0 0 96 34" aria-hidden="true"><rect x="1" y="1" width="94" height="32" rx="16" fill="#fff" stroke="${C.teal}" stroke-width="2"/><path d="M14 17H82" stroke="${C.line}" stroke-width="3"/>${TIME[m].map((on, i) => NQ(21 + i * 27, 17, on ? 24 : 13, on ? C.teal : '#fff', `stroke="${C.teal}" stroke-width="${on ? 0 : 26}"`)).join('')}</svg>`;
 
-let src = (dir, name) => `${dir}/${name}.webp`;
+let lazy = false, src = (dir, name) => `${dir}/${name}.webp`;
 const EMO = () => window.COURSE?.emo || {};
-const img = (dir, n, c = '') => `<img class="${c}" src="${src(dir, n)}" alt="" draggable="false" decoding="async">`;
+const img = (dir, n, c = '') => `<img class="${c}" src="${src(dir, n)}" alt="" draggable="false" decoding="async"${lazy ? ' loading="lazy"' : ''}>`;
 const HUES = ['#e7e1f8', '#e4f2da', '#fdebc6', '#dae9fb', '#fce6ea', '#dcf0ef'];
 const hue = s => HUES[[...s].reduce((a, c) => a + c.codePointAt(0), 0) % 6];
 function one(x) {
@@ -115,5 +115,5 @@ function files(p) {
   }
   return o;
 }
-return { draw, files, time, svg, NQ, C, setSrc: f => { src = f; } };
+return { draw, files, time, svg, NQ, C, setSrc: f => { src = f; }, setLazy: v => { lazy = v; } };
 })();

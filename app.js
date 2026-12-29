@@ -18,9 +18,12 @@ const ls = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
 };
 const prefs = Object.assign({ en: 1, ro: 0, size: 1, theme: 'auto', rate: 1, mic: 'auto' }, ls.get('upc:prefs', {}));
-const fresh = () => ({ a: {}, w: {}, last: null });
-let P = Object.assign(fresh(), ls.get('upc:p', {}));
-const save = () => ls.set('upc:p', P), savePrefs = () => { ls.set('upc:prefs', prefs); applyPrefs(); };
+const fresh = () => ({ a: {}, w: {}, t: {}, last: null }); // a: steps, w: words, t: tests
+let ST = ls.get('upc:students', null); if (!ST?.list?.length) ST = { me: '1', list: [{ id: '1', name: '' }] };
+const student = () => ST.list.find(x => x.id === ST.me) || ST.list[0], pkey = id => id === '1' ? 'upc:p' : 'upc:p:' + id;
+const loadP = () => Object.assign(fresh(), ls.get(pkey(student().id), {}));
+let P = loadP();
+const save = () => ls.set(pkey(student().id), P), saveST = () => ls.set('upc:students', ST), savePrefs = () => { ls.set('upc:prefs', prefs); applyPrefs(); };
 function applyPrefs() {
   if (prefs.theme === 'auto') delete root.dataset.theme; else root.dataset.theme = prefs.theme;
   root.dataset.en = prefs.en ? 1 : 0; if (prefs.ro) root.dataset.ro = 1; else delete root.dataset.ro;
@@ -41,14 +44,17 @@ const ACT = {
   pics: { n: 'Pictures', d: 'Look, listen and tap', i: 'grid' }, listen: { n: 'Listening', d: 'Hear it, then find it', i: 'ear' },
   read: { n: 'Reading', d: 'Read it, then find it', i: 'book' }, gram: { n: 'Grammar', d: 'Fill in the missing word', i: 'gap' },
   write: { n: 'Writing', d: 'Build sentences and spell words', i: 'pen' }, speak: { n: 'Speaking', d: 'Say it aloud', i: 'mic' },
+  test: { n: 'Test', d: 'Words and grammar', i: 'quiz' },
 };
-const acts = u => u.story ? ['pics', 'listen', 'read', 'write', 'speak'] : Object.keys(ACT);
+const PASS = 80;
+const acts = u => u.story ? ['pics', 'listen', 'read', 'write', 'speak'] : ['pics', 'listen', 'read', 'gram', 'write', 'speak'], flow = u => [...acts(u), 'test'];
 const actName = (u, a) => u.story && a === 'pics' ? 'Story' : ACT[a].n, actDesc = (u, a) => u.story && a === 'pics' ? 'Watch and listen' : ACT[a].d;
-const state = (u, a) => { const v = P.a[u.id]?.[a]; return v == null ? '' : v >= 80 ? 'done' : 'seen'; };
-const finished = u => acts(u).every(a => state(u, a) === 'done');
+const score = (u, a) => a === 'test' ? P.t[u.id]?.b : P.a[u.id]?.[a];
+const state = (u, a) => { const v = score(u, a); return v == null ? '' : v >= PASS ? 'done' : 'seen'; };
+const passed = u => state(u, 'test') === 'done';
 function nextStep() {
   const from = P.last ? by[P.last[0]]?.ix ?? 0 : 0;
-  for (let k = 0; k < U.length; k++) { const u = U[(from + k) % U.length], a = acts(u).find(a => state(u, a) !== 'done'); if (a) return [u, a]; }
+  for (let k = 0; k < U.length; k++) { const u = U[(from + k) % U.length], a = flow(u).find(a => state(u, a) !== 'done'); if (a) return [u, a]; }
   return [U[0], 'pics'];
 }
 
@@ -141,6 +147,7 @@ function grade(x, ok, step) { // step: a review answer moves a known word furthe
 let run = 0, stage, foot, onKey = null;
 const keyed = () => $$('[data-k]', stage).filter(b => !b.disabled && b.offsetParent);
 function shell(title) {
+  Pics.setLazy(false);
   document.body.classList.add('playing'); play.hidden = false;
   play.innerHTML = `<div class="pt"><button class="ib" data-act="quit" aria-label="Stop and go back">${ic('close')}</button><div class="bar" role="progressbar" aria-label="Progress"><i></i></div><span class="cnt"></span>
    <button class="ib" data-act="slow" aria-label="Slow speech" aria-pressed="${prefs.rate < 1}">${ic(prefs.rate < 1 ? 'slow' : 'speed')}</button><button class="ib" data-act="display" aria-label="Display and sound">${ic('aa')}</button></div>
@@ -396,76 +403,196 @@ function plan(u, a) {
 }
 const progress = (i, n) => { $('.pt .bar i', play).style.width = 100 * i / n + '%'; $('.pt .cnt', play).textContent = `${Math.min(i + 1, n)} of ${n}`; };
 async function start(title, list, end) {
-  const me = ++run; shell(title); let ok = 0, of = 0;
+  const me = ++run, all = []; shell(title); let ok = 0, of = 0;
   for (let i = 0; i < list.length; i++) {
     if (list.length > 1) progress(i, list.length); stage.scrollTop = 0; onKey = null;
-    const r = await list[i](); if (me !== run || !r) return; ok += r.ok; of += r.of; stage.onclick = foot.onclick = null; save();
+    const r = await list[i](); if (me !== run || !r) return; ok += r.ok; of += r.of; all.push(r); stage.onclick = foot.onclick = null; save();
   }
-  progress(list.length, list.length); $('.pt .cnt', play).textContent = ''; end(of ? Math.round(100 * ok / of) : 100, ok, of);
+  progress(list.length, list.length); $('.pt .cnt', play).textContent = ''; end(of ? Math.round(100 * ok / of) : 100, ok, of, all);
 }
 function result(score, ok, of, lead, buttons) {
   const n = Math.round(score / 20);
   stage.innerHTML = `<div class="res"><div class="five" role="img" aria-label="${n} out of 5">${[1, 2, 3, 4, 5].map(i => `<span class="pop-in" style="animation-delay:${i * .12}s">${nq(i <= n ? 'done' : '')}</span>`).join('')}</div><p class="big">${of > 1 ? `${ok} of ${of}` : 'Finished'}</p><p>${lead}</p><div class="acts" style="justify-content:center">${buttons}</div></div>`; setFoot('');
 }
 function playUnit(u, a) {
-  P.last = [u.id, a]; save();
+  P.last = [u.id, a]; save(); if (a === 'test') return playTest(u);
   start(`${u.name}, ${actName(u, a)}`, plan(u, a), (score, ok, of) => {
     const p = P.a[u.id] ||= {}; p[a] = Math.max(p[a] ?? 0, score);
     if (a === 'pics') u.w.forEach(x => { if (!P.w[x.u]) P.w[x.u] = [1, Date.now() + DAY]; }); save();
-    const L = acts(u), nx = L[L.indexOf(a) + 1], nu = U[u.ix + 1];
+    const L = flow(u), nx = L[L.indexOf(a) + 1];
     result(score, ok, of, score >= 80 ? (of > 1 && a !== 'speak' ? 'Right first time. That step is complete.' : 'That step is complete.') : a === 'speak' ? 'Say at least 8 out of 10 aloud to complete this step.' : 'Get 8 out of 10 right first time to complete this step.',
-      `${score < 80 ? `<button class="btn main" data-act="again" data-u="${u.id}" data-a="${a}">Do it again</button>` : ''}${nx ? `<a class="btn ${score >= 80 ? 'main' : ''}" href="#go-${u.id}-${nx}">Next: ${esc(actName(u, nx))}</a>` : nu ? `<a class="btn ${score >= 80 ? 'main' : ''}" href="#lesson-${nu.id}">Next: ${esc(nu.name)}</a>` : ''}<a class="btn quiet" href="#lesson-${u.id}">Back to ${u.story ? 'the story' : 'the lesson'}</a>`);
+      `${score < 80 ? `<button class="btn main" data-act="again" data-u="${u.id}" data-a="${a}">Do it again</button>` : ''}${nx ? `<a class="btn ${score >= 80 ? 'main' : ''}" href="#go-${u.id}-${nx}">Next: ${nx === 'test' ? 'the test' : esc(actName(u, nx))}</a>` : ''}<a class="btn quiet" href="#lesson-${u.id}">Back to ${u.story ? 'the story' : 'the lesson'}</a>`);
+  });
+}
+/* the test at the end of a lesson: one answer to each question, marked at the end */
+const PART = { w: 'Words', g: 'Grammar', m: 'Understanding', b: 'Writing' };
+const near = (x, n) => { const e = new Set([x.e]), w = new Set([plain(x.u)]), o = []; for (const y of [...shuffle(x.un[x.t]), ...shuffle(U[Math.max(0, x.un.ix - 1)][x.t]), ...shuffle(U[Math.max(0, x.un.ix - 2)][x.t])]) if (!e.has(y.e) && !w.has(plain(y.u))) { e.add(y.e); w.add(plain(y.u)); o.push(y); if (o.length === n) break; } return o; };
+const askT = (part, t) => `<p class="ask-l"><b>${PART[part]}:</b> ${t}</p>`;
+const nextBtn = done => { setFoot('', '', 'Next'); foot.onclick = e => { if (e.target.closest('[data-next]')) { stage.onclick = foot.onclick = null; done(); } }; };
+// q: part, x (what it tests), ask, body, opts, right, html (how an answer looks), say, cls, pick
+const single = q => async () => {
+  const op = q.fixed ? q.opts : shuffle(q.opts); let mine = null;
+  stage.innerHTML = `${askT(q.part, q.ask)}${q.body}<div class="opts ${q.cls || ''}">${op.map((o, i) => `<button class="opt" data-i="${i}" data-k="${i + 1}" aria-pressed="false">${q.html(o)}</button>`).join('')}</div>`;
+  setFoot('', 'Choose your answer. You can change it before you press Next.'); if (q.say) snd.play(q.say, $('.say', stage));
+  await new Promise(done => { stage.onclick = e => { const b = e.target.closest('.opt'); if (!b) return; $$('.opt', stage).forEach(o => { o.classList.toggle('sel', o === b); o.setAttribute('aria-pressed', o === b); }); if (mine == null) nextBtn(done); mine = op[b.dataset.i]; q.pick?.(mine); }; });
+  const ok = mine === q.right; grade(q.x, ok);
+  return { ok: +ok, of: 1, part: q.part, x: q.x, miss: ok ? '' : q.html(mine) };
+};
+const eng = o => `<span>${esc(o.e)}</span>`, wrd = o => urx(o.u);
+const T = {
+  mean: (x, part) => single({ part, x, ask: 'what does this mean?', body: `<div class="prompt">${urx(x.u, 'p')}</div>`, opts: [x, ...near(x, 3)], right: x, html: eng, cls: 'duo' }),
+  urdu: (x, part) => single({ part, x, ask: 'choose the Urdu.', body: `<div class="single sm">${pic(x)}</div><p class="tq">${esc(x.e)}</p>`, opts: [x, ...near(x, 3)], right: x, html: wrd, cls: x.t === 'w' ? 'duo' : '' }),
+  heard: (x, part) => single({ part, x, ask: 'listen. What does it mean?', body: `<div class="prompt">${sayB(x, 'bigsay')}</div>`, opts: [x, ...near(x, 3)], right: x, html: eng, cls: 'duo', say: x.a }),
+  gender: (x, part) => single({ part, x, ask: 'is this word masculine or feminine?', body: `<div class="prompt">${urx(x.u, 'p')}</div><p class="tq">${esc(x.e)}</p>`, opts: ['m', 'f'], right: x.g, html: o => `<span>${o === 'm' ? 'Masculine' : 'Feminine'}</span>`, cls: 'duo', fixed: true }),
+  gap: (x, part) => { const m = /^(.*)⟦(.+)⟧(.*)$/.exec(x.u); return single({ part, x, ask: 'choose the missing word.', body: `<div class="prompt"><p class="ur" lang="ur" dir="rtl">${esc(m[1])}<span class="slot">&nbsp;</span>${esc(m[3])}</p></div><p class="tq">${esc(x.e)}</p>`, opts: x.o, right: x.o[0], html: o => urx(o), cls: 'row', pick: o => { $('.slot', stage).textContent = o; } }); },
+  right: (x, part) => single({ part, x, ask: 'which sentence is correct?', body: `<p class="tq">${esc(x.e)}</p>`, opts: x.o, right: x.o[0], html: o => urx(x.u.replace(/⟦.+⟧/, o)) }),
+  build: (x, part) => tiles(x, part, toks(x.u), shuffle(toks(x.u)), 'put the words in order.', ' '),
+  spell: (x, part) => { const t = letters(x.u), all = letters('ابپتٹجچحخدڈرڑزسشصطعغفقکگلمنوہی'); return tiles(x, part, t, shuffle([...t, ...shuffle(all.filter(c => !t.includes(c))).slice(0, 2)]), 'spell the word.', ''); },
+};
+const tiles = (x, part, t, bag, ask, gapc) => async () => {
+  const bank = bag.map((c, i) => ({ c, i })); let got = [];
+  stage.innerHTML = `${askT(part, ask)}<p class="tq">${esc(x.e)}</p>${gapc ? '<div class="line" aria-label="Your answer"></div>' : `<div class="wave"><div class="spell ur" lang="ur" dir="rtl"></div><button class="ib" data-undo aria-label="Undo the last letter">${ic('undo')}</button></div>`}<div class="bank"></div>`;
+  const hint = () => setFoot('', gapc ? 'Tap the words in order, from right to left. Tap a word again to take it back.' : 'Tap the letters in order.');
+  await new Promise(done => {
+    const draw = () => {
+      if (gapc) $('.line', stage).innerHTML = got.map((b, i) => `<button class="tw" data-out="${i}">${urx(b.c)}</button>`).join(''); else $('.spell', stage).textContent = got.map(b => b.c).join('') || '\u00a0';
+      $('.bank', stage).innerHTML = bank.map((b, i) => `<button class="tw ${gapc ? '' : 'lt'}" data-in="${i}" ${got.includes(b) ? 'disabled' : ''}>${urx(b.c)}</button>`).join('');
+      if (got.length === t.length) nextBtn(done); else hint();
+    };
+    stage.onclick = e => { const a = e.target.closest('[data-in]'), z = e.target.closest('[data-out]'); if (e.target.closest('[data-undo]')) got.pop(); else if (z) got.splice(+z.dataset.out, 1); else if (a && got.length < t.length) got.push(bank[a.dataset.in]); else return; draw(); };
+    draw();
+  });
+  const mine = got.map(b => b.c).join(gapc), ok = gapc ? orders(t).includes(mine) : mine === t.join(''); grade(x, ok);
+  return { ok: +ok, of: 1, part, x, miss: ok ? '' : urx(mine) };
+};
+const buildable = x => { const n = toks(x.u).length; return n > 2 && n < 9; };
+function testPlan(u) {
+  const q = [];
+  if (u.story) { shuffle(u.s).forEach((x, i) => q.push([T.mean, T.urdu, T.heard][i % 3](x, 'm'))); shuffle(u.s.filter(buildable)).slice(0, 4).forEach(x => q.push(T.build(x, 'b'))); return q; }
+  shuffle(u.w).forEach((x, i) => q.push([T.mean, T.urdu, T.heard][i % 3](x, 'w')));
+  shuffle(u.w.filter(spellable)).slice(0, 3).forEach(x => q.push(T.spell(x, 'w')));
+  shuffle(u.w.filter(x => x.g)).slice(0, 6).forEach(x => q.push(T.gender(x, 'g')));
+  shuffle(u.s.filter(x => x.o)).forEach((x, i) => q.push(T[i % 2 ? 'right' : 'gap'](x, 'g')));
+  shuffle(u.s.filter(buildable)).slice(0, 3).forEach(x => q.push(T.build(x, 'g')));
+  return q;
+}
+const testLen = u => u.story ? u.s.length + Math.min(4, u.s.filter(buildable).length) : u.w.length + Math.min(3, u.w.filter(spellable).length) + Math.min(6, u.w.filter(x => x.g).length) + u.s.filter(x => x.o).length + Math.min(3, u.s.filter(buildable).length);
+let missed = [];
+const meter = (name, [ok, of]) => `<div class="meter"><span>${name}</span><b>${ok} of ${of}</b><div class="pbar"><i style="width:${of ? 100 * ok / of : 0}%"></i></div></div>`;
+function playTest(u) {
+  start(`${u.name}, test`, testPlan(u), (pct, ok, of, all) => {
+    const [a, b] = u.story ? ['m', 'b'] : ['w', 'g'], sum = k => { const l = all.filter(r => r.part === k); return [l.reduce((s, r) => s + r.ok, 0), l.length]; }, va = sum(a), vb = sum(b);
+    const o = P.t[u.id], best = !o || pct >= o.b; P.t[u.id] = { b: best ? pct : o.b, v: best ? va : o.v, g: best ? vb : o.g, n: (o?.n || 0) + 1, l: pct, d: Date.now() }; save();
+    const bad = all.filter(r => !r.ok), seen = new Set(); missed = bad.filter(r => !seen.has(r.x) && seen.add(r.x)).map(r => ({ k: r.part === 'g' && r.x.o ? 'g' : r.x.t, x: r.x }));
+    const nu = U[u.ix + 1], n = Math.round(pct / 20), good = pct >= PASS;
+    stage.innerHTML = `<div class="res tres"><div class="five" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<span class="pop-in" style="animation-delay:${i * .12}s">${nq(i <= n ? 'done' : '')}</span>`).join('')}</div><p class="big">${pct}%</p><p>${good ? `<b>Passed.</b> ${esc(u.name)} is complete.` : `<b>Not passed yet.</b> The pass mark is ${PASS}%.`}${o ? ` Your best is ${P.t[u.id].b}%.` : ''}</p>
+     <div class="meters">${meter(PART[a], va)}${meter(PART[b], vb)}</div>
+     <div class="acts" style="justify-content:center">${good && nu ? `<a class="btn main" href="#lesson-${nu.id}">Next: ${esc(nu.name)}</a>` : ''}${good ? '' : `<button class="btn main" data-act="again" data-u="${u.id}" data-a="test">Take it again</button>`}${missed.length ? `<a class="btn" href="#cards-mistakes">${ic('cards')}Practise my mistakes</a>` : ''}<a class="btn quiet" href="#scores">My scores</a><a class="btn quiet" href="#lesson-${u.id}">Back to the lesson</a></div>
+     ${bad.length ? `<h2>Look at these again</h2><ul class="sl miss">${bad.map(r => `<li>${pic(r.x)}<div>${ur(r.x.u)}${ro(r.x)}<span class="en keep">${esc(r.x.e)}</span>${r.x.g && r.part === 'g' && r.x.t === 'w' ? `<span class="en keep">${r.x.g === 'm' ? 'Masculine' : 'Feminine'}</span>` : ''}<span class="you">You answered: ${r.miss}</span></div>${sayB(r.x, 'lo')}</li>`).join('')}</ul>` : ''}</div>`;
+    stage.scrollTop = 0; setFoot('');
   });
 }
 function review(list) {
   const L = shuffle(list).slice(0, 15), kinds = [hearPic, which, readPic, hearText];
-  start('Review', L.map((x, i) => async () => { const r = await kinds[i % 4](x)(); if (r) grade(x, !!r.ok, true); return r; }), (score, ok, of) => { save(); const d = dueWords().length; result(score, ok, of, d ? `${plural(d, 'word')} still to review.` : 'Nothing left to review today.', `${d ? '<button class="btn main" data-act="review">Keep going</button>' : ''}<a class="btn quiet" href="#review">Back</a>`); });
+  start('Review', L.map((x, i) => async () => { const r = await kinds[i % 4](x)(); if (r) grade(x, !!r.ok, true); return r; }), (score, ok, of) => { save(); const d = dueWords().length; result(score, ok, of, d ? `${plural(d, 'word')} still to review.` : 'Nothing left to review today.', `${d ? '<button class="btn main" data-act="review">Keep going</button>' : ''}<a class="btn quiet" href="#cards">Back</a>`); });
 }
-function stopPlay() { run++; snd.stop(); hush(); play.hidden = true; play.innerHTML = ''; document.body.classList.remove('playing'); }
+function stopPlay() { run++; Pics.setLazy(true); snd.stop(); hush(); play.hidden = true; play.innerHTML = ''; document.body.classList.remove('playing'); }
 
 /* ================= pages ================= */
 const heroArt = () => { const dot = (x, y) => `<use href="#nq" x="${x - 96}" y="${y - 98}" width="192" height="197"/>`, col = (x, y, n) => Array.from({ length: n }, (_, i) => dot(x, y + i * 199)).join(''); return `<svg viewBox="-190 -1110 2090 1540" role="img" aria-label="Urdu"><g class="rule-l"><path d="M-190 -958H1900M-190 -530H1900M-190 99H1900"/></g><use href="#urdu"/><g class="dots">${col(1715, -858, 4)}${col(-90, -424, 3)}${[850, 1044, 1238].map(x => dot(x, 262)).join('')}</g></svg>`; };
-const unitCard = (u, nx) => `<a class="unit ${nx ? 'next' : ''}" href="#lesson-${u.id}">${Pics.draw((u.story ? u.s[0] : u.s.find(x => !/^[!?]|\+|@|:/.test(x.p)) || u.w[0]).p)}<span><span class="no">${esc(u.name)}</span><b>${esc(u.en.replace(/^Story: /, ''))}</b>${urx(u.ur.replace(/^کہانی: /, ''))}</span><span class="nqs" role="img" aria-label="${acts(u).filter(a => state(u, a) === 'done').length} of ${acts(u).length} steps complete">${acts(u).map(a => nq(state(u, a))).join('')}</span></a>`;
+const title = u => esc(u.en.replace(/^Story: /, '')), titleUr = u => u.ur.replace(/^کہانی: /, '');
+const thumb = u => (u.story ? u.s[0] : u.s.find(x => !/^[!?]|\+|@|:/.test(x.p)) || u.w[0]).p;
+const nub = u => `<span class="nu ${state(u, 'test') || (P.a[u.id] ? 'seen' : '')}"><svg viewBox="-10 -10 212 217" aria-hidden="true"><use href="#nq"/></svg>${u.story ? ic('book') : `<b>${esc(u.no)}</b>`}</span>`;
+const pill = u => { const v = score(u, 'test'); return `<a class="tp ${state(u, 'test')}" href="#go-${u.id}-test" aria-label="${esc(u.name)} test, ${v == null ? 'not taken yet' : `best score ${v}%`}"><small>Test</small>${v == null ? '<b class="no">–</b>' : `<b>${v}%</b>`}</a>`; };
+const row = (u, nx) => `<li class="ln ${nx ? 'next' : ''}"><a class="go" href="#lesson-${u.id}">${nub(u)}${Pics.draw(thumb(u))}<span class="ti"><b>${u.story ? 'Story: ' : ''}${title(u)}</b>${urx(titleUr(u))}</span><span class="nqs" role="img" aria-label="${acts(u).filter(a => state(u, a) === 'done').length} of ${acts(u).length} steps complete">${acts(u).map(a => nq(state(u, a))).join('')}</span></a><a class="ib" href="#cards-${u.id}" aria-label="Flashcards for ${esc(u.name)}" title="Flashcards">${ic('cards')}</a>${pill(u)}</li>`;
 function home() {
-  const [u, a] = nextStep(), begun = Object.keys(P.a).length, due = dueWords().length, bd = ['مسجد', 'گھر', 'پھول'].map(k => WORDS.get(k)).filter(Boolean);
-  const done = U.filter(finished).length;
-  show(`<section class="hero"><div><h1>Learn Urdu through pictures</h1><p class="by">See it, hear it, say it. 38 lessons that build from your first sentence to full stories.</p>
+  const [u, a] = nextStep(), begun = Object.keys(P.a).length + Object.keys(P.t).length, due = dueWords().length, n = U.filter(passed).length, who = student().name;
+  show(`<section class="hero"><div><h1>Contents</h1><p class="by">${who ? `${esc(who)}, you have passed ${n} of ${U.length} tests.` : '38 lessons and 4 short stories. Each one ends with a test.'}</p>
    <div class="acts"><a class="btn main" href="#go-${u.id}-${a}">${ic('play')}${begun ? `Continue: ${esc(u.name)}, ${esc(actName(u, a))}` : 'Start lesson 1'}</a>${due ? `<button class="btn" data-act="review">${ic('cards')}Review ${plural(due, 'word')}</button>` : ''}</div><div class="off" id="off"></div></div>
-   <div class="board">${bd.slice(0, 3).map(x => `<button data-say="${x.a}" aria-label="Listen: ${esc(x.e)}">${Pics.draw(x.p)}${urx(x.u, 'span', 'cap')}</button>`).join('')}<div class="word">${heroArt()}</div></div></section>
-  ${done ? `<p class="note" style="margin-top:18px">${done} of ${U.length} finished.</p>` : ''}
-  ${D.stages.map((s, i) => `<section class="stg"><header><h2>${esc(s.en)}</h2>${urx(s.ur)}</header><div class="units">${U.filter(x => x.st === i).map(x => unitCard(x, begun && x === u)).join('')}</div></section>`).join('')}
+   <div class="word">${heroArt()}</div></section>
+  <div class="toc">${D.stages.map((st, i) => `<section class="stg"><header><h2>Part ${i + 1}: ${esc(st.en)}</h2>${urx(st.ur)}</header><ul>${U.filter(x => x.st === i).map(x => row(x, begun && x === u)).join('')}</ul></section>`).join('')}</div>
   <section class="sec"><h2>What the marks on the pictures mean</h2><ul class="key">
    ${[['eat@past', 'Left dot: it already happened'], ['eat@now', 'Middle dot: it is happening now'], ['eat@fut', 'Right dot: it will happen'], ['eat@habit', 'All three dots: it happens regularly'], ['book@I', 'The dark figure is the person meant. Here, the speaker: “my book”'], ['!key', 'A cross: not, or no'], ['?house', 'A question about it'], ['near:chair', 'Hand close: this'], ['far:chair', 'Hand far away: that']].map(([p, t]) => `<li>${Pics.draw(p)}<span>${t}</span></li>`).join('')}</ul></section>
-  <section class="sec"><h2>About this course</h2><p class="note">The lessons follow the order, grammar and vocabulary of the textbook First Steps to Understanding Urdu by Hashim Mohamed. The sentences, tips and stories were written for this app, so they are not from the book, and the book’s author and publisher have not checked or endorsed it.</p><p class="note">The course was written with AI and the voice is computer-made. If something sounds or reads wrong, trust your teacher.</p><p class="note">Your progress stays on this device. <button class="link" data-act="display">Save a copy of it</button></p></section>`);
+  <section class="sec"><h2>About this course</h2><p class="note">The lessons follow the order, grammar and vocabulary of the textbook First Steps to Understanding Urdu by Hashim Mohamed. The sentences, tips, tests and stories were written for this app, so they are not from the book, and the book’s author and publisher have not checked or endorsed it.</p><p class="note">The course was written with AI and the voice is computer-made. If something sounds or reads wrong, trust your teacher.</p></section>`);
   drawOff();
 }
 function lesson(u) {
   const nx = acts(u).find(a => state(u, a) !== 'done');
   show(`<a class="back" href="#home">${ic('prev')}All lessons</a><header class="lh"><div><p class="en keep">${esc(u.name)}</p><h1>${esc(u.en.replace(/^Story: /, ''))}</h1></div>${urx(u.ur.replace(/^کہانی: /, ''), 'p')}</header>
   <div class="steps">${acts(u).map(a => `<a class="step ${a} ${a === nx ? 'next' : ''}" href="#go-${u.id}-${a}">${ic(ACT[a].i)}<span><b>${esc(actName(u, a))}</b><small>${esc(actDesc(u, a))}</small></span>${nq(state(u, a))}${P.a[u.id]?.[a] != null ? `<span class="sr">Best score ${P.a[u.id][a]}%</span>` : ''}</a>`).join('')}</div>
+  <div class="ends"><a class="tst ${nx ? '' : 'next'}" href="#go-${u.id}-test">${ic('quiz')}<span><b>${u.story ? 'Story' : 'Lesson'} test</b><small>${testLen(u)} questions on ${u.story ? 'what the story says' : 'all the words and grammar in this lesson'}</small></span>${P.t[u.id] ? `<span class="sc ${state(u, 'test')}">${P.t[u.id].b}%<small>best</small></span>` : ''}</a><a class="tst fcb" href="#cards-${u.id}">${ic('cards')}<span><b>Flashcards</b><small>${u.story ? 'The story’s sentences' : 'Words, sentences and grammar'}</small></span></a></div>
   ${u.tips.length ? `<div class="ph2"><h2 class="tag r">How it works</h2></div><div class="tips">${u.tips.map(t => `<p class="tip">${tip(t)}</p>`).join('')}</div>` : ''}
   ${u.w.length ? `<div class="ph2"><h2 class="tag v">Words</h2><span class="c">Tap to hear</span></div><div class="vl">${u.w.map(x => `<button class="vc" data-say="${x.a}">${pic(x)}${urx(x.u)}${ro(x)}${en(x)}${x.g ? `<span class="g">${x.g === 'm' ? 'masculine' : 'feminine'}</span>` : ''}</button>`).join('')}</div>` : ''}
   <div class="ph2"><h2 class="tag e">Sentences</h2><span class="c">Tap a word for its meaning</span></div><ul class="sl">${u.s.map(x => `<li>${pic(x)}<div>${ur(x.u)}${ro(x)}${en(x)}</div>${sayB(x, 'lo')}</li>`).join('')}</ul>
-  <div class="acts" style="justify-content:space-between;margin-top:36px">${U[u.ix - 1] ? `<a class="btn quiet" href="#lesson-${U[u.ix - 1].id}">${ic('prev')}${esc(U[u.ix - 1].name)}</a>` : '<span></span>'}${U[u.ix + 1] ? `<a class="btn quiet" href="#lesson-${U[u.ix + 1].id}">${esc(U[u.ix + 1].name)}${ic('next')}</a>` : ''}</div>`, u.name + ': ' + u.en);
+  <div class="endt"><h2>${passed(u) ? 'You have passed this test' : `Finished ${u.story ? 'the story' : 'the lesson'}?`}</h2><p>${P.t[u.id] ? `Your best score is ${P.t[u.id].b}%.` : `Take the test to see how much you remember. The pass mark is ${PASS}%.`}</p><a class="btn main" href="#go-${u.id}-test">${ic('quiz')}${P.t[u.id] ? 'Take the test again' : 'Take the test'}</a></div>
+  <div class="acts" style="justify-content:space-between;margin-top:24px">${U[u.ix - 1] ? `<a class="btn quiet" href="#lesson-${U[u.ix - 1].id}">${ic('prev')}${esc(U[u.ix - 1].name)}</a>` : '<span></span>'}${U[u.ix + 1] ? `<a class="btn quiet" href="#lesson-${U[u.ix + 1].id}">${esc(U[u.ix + 1].name)}${ic('next')}</a>` : ''}</div>`, u.name + ': ' + u.en);
 }
-let fcQ = [];
-function reviewPage() {
-  const due = dueWords().length, known = Object.values(P.w).filter(v => v[0] >= 3).length, met = Object.keys(P.w).length;
-  show(`<header class="head"><h1>Review</h1><p>Words you have met come back just before you would forget them. Words you miss come back straight away.</p></header>
-  ${met ? `<div class="tiles"><button class="tile" data-act="review" ${due ? '' : 'disabled'}>${ic('cards')}<b>${due ? 'Review ' + plural(due, 'word') : 'Nothing due today'}</b><span>Pictures, sound and reading, mixed</span></button><div class="tile">${ic('star')}<b>${plural(known, 'word')} known well</b><span>${plural(met, 'word')} met so far</span></div></div>` : `<div class="empty"><p>Finish the Pictures step of a lesson and its words will appear here.</p><a class="btn main" href="#go-1-pics">Start lesson 1</a></div>`}
-  <section class="sec"><h2>Flashcards</h2><div class="acts" style="margin-bottom:16px"><label class="sr" for="fcs">Choose the words</label><select class="field" id="fcs" style="max-width:420px">${met ? '<option value="met">Words I have met</option>' : ''}${U.filter(u => u.w.length).map(u => `<option value="${u.id}">${esc(u.name)}: ${esc(u.en)}</option>`).join('')}</select></div><div id="fc"></div></section>`, 'Review');
-  dealCards();
+/* ---------- flashcards for any lesson ---------- */
+const FC = { from: '1', kind: 'all', first: 'ur', q: [], n: 0, i: 0, knew: 0, again: [], round: 1, open: false };
+const KIND = { all: 'Everything', w: 'Words', s: 'Sentences', g: 'Grammar' };
+function deckOf(from, kind) {
+  if (from === 'due') return dueWords().map(x => ({ k: 'w', x })); if (from === 'mistakes') return missed;
+  const u = by[from], w = u.w.map(x => ({ k: 'w', x })), s = u.s.map(x => ({ k: 's', x })), g = u.s.filter(x => x.o).map(x => ({ k: 'g', x }));
+  return kind === 'w' ? w : kind === 's' ? s : kind === 'g' ? g : [...w, ...s.slice(0, u.story ? 99 : 6), ...g];
 }
-function dealCards() { const v = $('#fcs').value; fcQ = shuffle(v === 'met' ? Object.keys(P.w).map(k => WORDS.get(k)).filter(Boolean) : by[v].w).slice(0, 20); drawCard(false); }
-function drawCard(open) {
-  const x = fcQ[0], b = $('#fc'); if (!b) return;
-  b.innerHTML = !x ? `<div class="empty"><p>That is the end of these cards.</p><button class="btn main" data-act="fc-new">Go again</button></div>` : `<div class="fc">${pic(x, 'Picture')}<div class="wave">${sayB(x, 'lo')}${urx(x.u, 'p')}</div>${open ? `<p class="ro keep">${esc(toks(x.u).map(w => D.lex[w]?.[0]).join(' '))}</p><p class="big-en">${esc(x.e)}</p><div class="acts"><button class="btn" data-act="fc-no">Not yet</button><button class="btn main" data-act="fc-yes">I knew it</button></div>` : `<button class="btn main" data-act="fc-open">Show the meaning</button>`}</div><p class="note" style="text-align:center;margin:12px auto">${plural(fcQ.length, 'card')} left</p>`;
+function cardsPage(from) {
+  if (from && (by[from] || (from === 'mistakes' && missed.length) || (from === 'due' && dueWords().length))) FC.from = from;
+  else if (!from) FC.from = by[FC.from] ? FC.from : P.last?.[0] || '1'; else FC.from = P.last?.[0] || '1';
+  if (by[FC.from]?.story && FC.kind !== 'all' && FC.kind !== 's') FC.kind = 'all';
+  const due = dueWords().length;
+  show(`<header class="head"><h1>Flashcards</h1><p class="fc-p">Choose a lesson, look at the card, say the answer, then turn it over.</p></header>
+  <div class="ctl"><label class="lab c1"><span>Cards from</span><select class="field" id="fcs">${due ? `<option value="due">Words to review today (${due})</option>` : ''}${missed.length ? `<option value="mistakes">Mistakes in my last test (${missed.length})</option>` : ''}${U.map(u => `<option value="${u.id}">${esc(u.name)}: ${title(u)}</option>`).join('')}</select></label>
+  <div class="lab"><span>Practise</span><div class="seg" role="group" id="fck">${Object.entries(KIND).map(([k, t]) => `<button data-act="fc-kind" data-v="${k}">${t}</button>`).join('')}</div></div>
+  <div class="lab c3"><span>Show first</span><button class="btn quiet" id="fcf" data-act="fc-first"></button></div></div><div id="fc" aria-live="polite"></div>`, 'Flashcards');
+  $('#fcs').value = FC.from; deal();
 }
+function deal(list) {
+  const own = !!by[FC.from], st = by[FC.from]?.story; $$('#fck button').forEach(b => { b.disabled = !own || (st && (b.dataset.v === 'w' || b.dataset.v === 'g')); b.setAttribute('aria-pressed', own && b.dataset.v === FC.kind); }); $('#fcf').innerHTML = `${FC.first === 'ur' ? 'Urdu' : 'English'} first${ic('swap')}`;
+  FC.q = shuffle(list || deckOf(FC.from, FC.kind)); FC.n = FC.q.length; FC.i = 0; FC.knew = 0; FC.again = []; FC.round = list ? FC.round + 1 : 1; drawCard();
+}
+const blank = x => { const m = /^(.*)⟦(.+)⟧(.*)$/.exec(x.u); return `<p class="ur" lang="ur" dir="rtl">${esc(m[1])}<span class="slot">&nbsp;</span>${esc(m[3])}</p>`; };
+function drawCard() {
+  const b = $('#fc'); if (!b) return; const c = FC.q[FC.i]; FC.open = false;
+  if (!c) {
+    const miss = FC.again.length;
+    b.innerHTML = !FC.n ? '<div class="empty"><p>There are no cards here yet.</p></div>' : `<div class="empty fin"><h2>${miss ? `You knew ${FC.knew} of ${FC.n}` : 'You knew every card'}</h2><div class="acts">${miss ? `<button class="btn main" data-act="fc-again">Practise the other ${miss}</button>` : ''}<button class="btn ${miss ? '' : 'main'}" data-act="fc-new">All the cards again</button>${by[FC.from] ? `<a class="btn" href="#go-${FC.from}-test">${ic('quiz')}Take the ${by[FC.from].story ? 'story' : 'lesson'} test</a>` : ''}</div></div>`; return;
+  }
+  const { k, x } = c, say = sayB(x, 'lo'), P2 = `<div class="fp">${pic(x, k === 'w' && FC.first === 'ur' ? 'Picture' : x.e)}</div>`, tag = `<span class="ft ${k}">${{ w: 'Word', s: 'Sentence', g: 'Grammar' }[k]}</span>`;
+  const front = k === 'g' ? `${P2}${blank(x)}<p class="fe">${esc(x.e)}</p><p class="fh">Which word is missing?</p>` : FC.first === 'ur' ? `${P2}${urx(x.u, 'p')}<p class="fh">What does it mean?</p>` : `${P2}<p class="fe big">${esc(x.e)}</p><p class="fh">Say it in Urdu.</p>`;
+  const rest = `${ur(x.u)}<p class="ro keep">${esc(k === 'w' ? toks(x.u).map(w => D.lex[w]?.[0] ?? '').join(' ') : roman(x.u))}</p><p class="fe ${k === 'w' ? 'big' : ''}">${esc(x.e)}</p>${x.g ? `<p class="fh">${x.g === 'm' ? 'masculine' : 'feminine'}</p>` : ''}`;
+  b.innerHTML = `<div class="pbar thin" role="progressbar" aria-label="Cards done" aria-valuemin="0" aria-valuemax="${FC.n}" aria-valuenow="${FC.i}"><i style="width:${100 * FC.i / FC.n}%"></i></div><p class="cnt2">Card ${FC.i + 1} of ${FC.n}${FC.round > 1 ? `, round ${FC.round}` : ''}</p>
+  <div class="flip" id="flip"><div class="face fr" data-flip role="button" tabindex="0" aria-label="Turn the card over">${tag}${front}</div><div class="face bk" aria-hidden="true">${tag}${rest}<div class="acts">${say}${k === 'g' ? `<button class="btn small" data-act="fc-rule">See the rule</button>` : ''}</div></div></div>
+  <div class="acts fa" id="fa"><button class="btn main" data-flip>Turn the card over</button></div>`;
+}
+function flipCard() {
+  const f = $('#flip'), c = FC.q[FC.i]; if (!f || !c || FC.open) return; FC.open = true; f.classList.add('open'); $('.fr', f).inert = true; $('.bk', f).removeAttribute('aria-hidden');
+  $('#fa').innerHTML = '<button class="btn bad" data-act="fc-no">Not yet</button><button class="btn main" data-act="fc-yes">I knew it</button>'; snd.play(c.x.a, $('.bk .say', f));
+}
+function rateCard(ok) { const c = FC.q[FC.i]; if (!c || !FC.open) return; if (c.k === 'w') grade(c.x, ok, true); if (ok) FC.knew++; else FC.again.push(c); save(); FC.i++; snd.stop(); drawCard(); }
+
+/* ---------- the student's panel ---------- */
+const when = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+function scoresPage() {
+  const who = student(), done = U.filter(u => P.t[u.id]), n = U.filter(passed).length, avg = done.length ? Math.round(done.reduce((s, u) => s + P.t[u.id].b, 0) / done.length) : null, well = Object.values(P.w).filter(v => v[0] >= 3).length, met = Object.keys(P.w).length, [nu, na] = nextStep();
+  const line = u => { const t = P.t[u.id], s = acts(u).filter(a => state(u, a) === 'done').length, f = (p, k) => p?.[1] ? `${p[0]}/${p[1]}${u.story ? `<small class="sty">${PART[k].toLowerCase()}</small>` : ''}` : '–';
+    return `<tr class="${state(u, 'test')}"><th scope="row"><a href="#lesson-${u.id}"><span class="lnm">${esc(u.name)}</span> ${title(u)}</a></th><td data-l="Steps">${s}/${acts(u).length}</td><td data-l="${u.story ? 'Understanding' : 'Words'}">${f(t?.v, 'm')}</td><td data-l="${u.story ? 'Writing' : 'Grammar'}">${f(t?.g, 'b')}</td><td data-l="Test" class="big">${t ? `<span class="sc ${state(u, 'test')}">${t.b}%</span>` : '–'}</td><td data-l="Taken">${t ? `${when(t.d)}<small>${plural(t.n, 'time')}</small>` : '–'}</td><td class="noprint"><a class="btn small ${t ? 'quiet' : ''}" href="#go-${u.id}-test">${t ? 'Retake' : 'Take test'}</a></td></tr>`; };
+  show(`<header class="head sh"><div><h1>${who.name ? `${esc(who.name)}’s scores` : 'My scores'}</h1><p>Your best score in every test. The pass mark is ${PASS}%.</p></div><div class="acts noprint"><button class="btn small" data-act="who">${ic('user')}${who.name ? 'Change student' : 'Add my name'}</button>${done.length ? `<button class="btn small quiet" data-act="print">${ic('print')}Print or save as PDF</button>` : ''}</div></header>
+  <div class="stats"><div><b>${n}<small> of ${U.length}</small></b><span>tests passed</span></div><div><b>${avg == null ? '–' : avg + '%'}</b><span>average best score</span></div><div><b>${met}</b><span>words met</span></div><div><b>${well}</b><span>words known well</span></div></div>
+  ${done.length ? '' : `<div class="empty"><p>No tests taken yet. Every lesson has one at the end, and your score will appear here.</p><a class="btn main" href="#go-${nu.id}-${na}">${Object.keys(P.a).length ? 'Continue' : 'Start lesson 1'}</a></div>`}
+  ${D.stages.map((st, i) => `<section class="sec"><h2>Part ${i + 1}: ${esc(st.en)}</h2><div class="tw2"><table class="scores"><thead><tr><th scope="col">Lesson</th><th scope="col">Steps</th><th scope="col">Words</th><th scope="col">Grammar</th><th scope="col">Test</th><th scope="col">Last taken</th><th class="noprint"><span class="sr">Take the test</span></th></tr></thead><tbody>${U.filter(u => u.st === i).map(line).join('')}</tbody></table></div></section>`).join('')}
+  <p class="note noprint" style="margin-top:24px">Scores are kept on this device only. To move them to another device, or keep a copy, <button class="link" data-act="out">save them to a file</button> and load it there from the Aa menu.</p>`, 'My scores');
+}
+function studentsDlg() {
+  openDlg('Students on this device', `<p class="note">Each student has their own scores and flashcards.</p><ul class="stl">${ST.list.map(x => `<li><button class="btn ${x.id === ST.me ? 'main' : 'quiet'}" data-act="who-is" data-v="${x.id}">${esc(x.name || 'Student without a name')}</button><button class="ib" data-act="who-name" data-v="${x.id}" aria-label="Change the name of ${esc(x.name || 'this student')}">${ic('pen')}</button>${ST.list.length > 1 ? `<button class="ib" data-act="who-del" data-v="${x.id}" aria-label="Remove ${esc(x.name || 'this student')}">${ic('close')}</button>` : ''}</li>`).join('')}</ul>
+  <div class="set"><label for="nm">${ST.list.length === 1 && !student().name ? 'Your name' : 'Add another student'}</label><div class="acts" style="flex-wrap:nowrap"><input class="field" id="nm" maxlength="40" autocomplete="off" placeholder="Name"><button class="btn main" data-act="who-add">${ST.list.length === 1 && !student().name ? 'Save' : 'Add'}</button></div></div>`);
+}
+function whoIs(id) { save(); ST.me = id; saveST(); P = loadP(); missed = []; FC.from = P.last?.[0] || '1'; }
 function wordsPage() {
   show(`<header class="head"><h1>Words</h1><p>All ${WORDS.size} words in the course. Tap one to hear it.</p></header><label class="sr" for="wq">Search</label><input class="field" id="wq" type="search" placeholder="Search in English, Urdu or roman letters" autocomplete="off" style="max-width:520px;margin-bottom:16px"><ul class="wl" id="wl"></ul>`, 'Words'); drawWords('');
 }
 const flat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function drawWords(q) {
+
   q = q.trim(); const f = flat(q), n = nrm(q); const l = [...WORDS.values()].filter(x => !q || flat(x.e).includes(f) || nrm(x.u).includes(n) || flat(toks(x.u).map(w => D.lex[w]?.[0] ?? '').join(' ')).includes(f));
   $('#wl').innerHTML = l.map(x => `<li>${pic(x)}<div>${esc(x.e)}<br><a class="en keep" href="#lesson-${x.un.id}">${esc(x.un.name)}</a></div><div>${urx(x.u, 'p')}</div>${sayB(x, 'lo')}</li>`).join('') || '<li style="display:block;padding:16px">No word matches that.</li>';
 }
@@ -485,7 +612,7 @@ async function checkOff() { // what is already on this device?
   drawOff();
 }
 function drawOff() {
-  const e = $('#off'); if (!e) return; const file = `<a class="link" href="offline/Urdu-in-Pictures.html" download="Urdu-in-Pictures.html" style="display:inline-flex;align-items:center">Save it as one file for a computer or USB stick (${mb(D.single || off.all * 1.35)} MB)</a>`;
+  const e = $('#off'); if (!e) return; const file = `<a class="link" href="offline/Urdu-in-Pictures.html" download="Urdu-in-Pictures.html" style="display:inline-flex;align-items:center">Or save it as one file for a computer or USB stick (${mb(D.single || off.all * 1.35)} MB)</a>`;
   const home = iPhone && !installed() ? '<p class="st"><b>On an iPhone or iPad:</b> first tap Share, then Add to Home Screen. Open it from there and press Download.</p>' : '';
   if (B) { e.innerHTML = `<p class="ok">${ic('check')}This is the offline copy. It needs no internet.</p>`; return; }
   if (!canKeep) { e.innerHTML = `<p class="st">This browser cannot keep the course inside it.</p>${file}`; return; }
@@ -522,31 +649,34 @@ function settings() {
   <div class="set"><span>Roman letters under the Urdu</span>${seg('ro', [[1, 'Show'], [0, 'Hide']])}</div><div class="set"><span>Speech</span>${seg('rate', [[1, 'Normal'], [.8, 'Slow'], [.65, 'Very slow']])}</div>
   <div class="set"><span>Urdu text size</span><div class="size"><button class="ib" data-act="sz" data-v="-.1" aria-label="Smaller">${ic('minus')}</button><p class="ur" lang="ur" dir="rtl">یہ میری کتاب ہے۔</p><button class="ib" data-act="sz" data-v=".1" aria-label="Larger">${ic('plus')}</button></div></div>
   <div class="set"><span>Colours</span>${seg('theme', [['auto', 'Match device'], ['light', 'Light'], ['dark', 'Dark']])}</div>
-  <div class="set"><span>Your progress</span><div class="acts"><button class="btn small" data-act="out">Save a copy</button><button class="btn small" data-act="in">Load a copy</button><button class="btn small quiet" data-act="wipe">Start again</button></div><p class="note">Progress is kept on this device only. To move it to another device, save a copy and load it there.</p></div>`);
+  <div class="set"><span>Your progress and scores</span><div class="acts"><button class="btn small" data-act="out">Save a copy</button><button class="btn small" data-act="in">Load a copy</button><button class="btn small quiet" data-act="wipe">Start again</button></div><p class="note">These are kept on this device only. To move them to another device, save a copy and load it there.</p></div>`);
 }
-function saveFile() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'urdu-in-pictures', p: P })], { type: 'application/json' })); a.download = 'urdu-in-pictures-progress.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
-function loadFile() { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { try { const d = JSON.parse(await i.files[0].text()); if (d.app !== 'urdu-in-pictures' || !d.p?.a) throw 0; P = Object.assign(fresh(), d.p); save(); dlg.close(); route(); toast('Progress loaded.'); } catch { toast('That is not a progress file from this app.'); } }; i.click(); }
+function saveFile() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'urdu-in-pictures', name: student().name, p: P })], { type: 'application/json' })); a.download = `urdu-in-pictures${student().name ? '-' + student().name.trim().replace(/[^\p{L}\p{N}]+/gu, '-') : ''}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+function loadFile() { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { try { const d = JSON.parse(await i.files[0].text()); if (d.app !== 'urdu-in-pictures' || !d.p?.a) throw 0; P = Object.assign(fresh(), d.p); save(); if (d.name && !student().name) { student().name = String(d.name).slice(0, 40); saveST(); } dlg.close(); route(); toast('Progress and scores loaded.'); } catch { toast('That is not a progress file from this app.'); } }; i.click(); }
 
 /* ---------- moving around ---------- */
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1)) || 'home', m = /^go-(\w+)-(\w+)$/.exec(h), l = /^lesson-(\w+)$/.exec(h);
+  const h = decodeURIComponent(location.hash.slice(1)) || 'home', m = /^go-(\w+)-(\w+)$/.exec(h), l = /^lesson-(\w+)$/.exec(h), f = /^cards(?:-(\w+))?$/.exec(h);
   stopPlay(); closePop(); if (dlg.open) dlg.close();
-  if (m && by[m[1]] && acts(by[m[1]]).includes(m[2])) { if (!main.firstChild) lesson(by[m[1]]); return playUnit(by[m[1]], m[2]); }
-  if (l && by[l[1]]) lesson(by[l[1]]); else if (h === 'review') reviewPage(); else if (h === 'words') wordsPage(); else home();
-  $$('.top nav a').forEach(a => { if (a.hash === '#' + (h === 'review' || h === 'words' ? h : 'home')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (m && by[m[1]] && flow(by[m[1]]).includes(m[2])) { if (!main.firstChild) lesson(by[m[1]]); return playUnit(by[m[1]], m[2]); }
+  if (l && by[l[1]]) lesson(by[l[1]]); else if (f || h === 'review') cardsPage(f?.[1]); else if (h === 'scores') scoresPage(); else if (h === 'words') wordsPage(); else home();
+  const tab = f || h === 'review' ? 'cards' : h === 'scores' || h === 'words' ? h : 'home';
+  $$('.top nav a').forEach(a => { if (a.hash === '#' + tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   scrollTo(0, 0);
 }
-const quit = () => { const m = /^#go-(\w+)-/.exec(location.hash); if (m) location.hash = '#lesson-' + m[1]; else { stopPlay(); route(); } };
+const leave = () => { const m = /^#go-(\w+)-/.exec(location.hash); if (m) location.hash = '#lesson-' + m[1]; else { stopPlay(); route(); } };
+const quit = () => { if (/-test$/.test(location.hash) && !$('.res', play)) openDlg('Leave the test?', '<p>Your answers so far will not be saved.</p><div class="acts" style="margin-top:16px"><button class="btn main" data-act="dlg-x">Carry on with the test</button><button class="btn quiet" data-act="leave">Leave</button></div>'); else leave(); };
 addEventListener('hashchange', route);
 document.addEventListener('click', e => {
-  const t = e.target, w = t.closest('.w'), s = t.closest('[data-say]'), a = t.closest('[data-act]')?.dataset, st = t.closest('[data-set]');
+  const t = e.target, w = t.closest('.w'), fl = t.closest('[data-flip]'), s = t.closest('[data-say]'), a = t.closest('[data-act]')?.dataset, st = t.closest('[data-set]');
   if (w && !t.closest('button')) return openPop(w);
   if (!t.closest('#pop')) closePop();
   if (s) { const on = s.classList.contains('vc'); if (on) s.classList.add('on'); snd.play(s.dataset.say, s.classList.contains('say') ? s : null).then(() => s.classList.remove('on')); return; }
+  if (fl) return flipCard();
   if (st) { const k = st.dataset.set; prefs[k] = k === 'theme' ? st.dataset.v : +st.dataset.v; savePrefs(); $$(`[data-set=${k}]`).forEach(b => b.setAttribute('aria-pressed', b === st)); const q = $('[data-act=slow]'); if (q) { q.innerHTML = ic(prefs.rate < 1 ? 'slow' : 'speed'); q.setAttribute('aria-pressed', prefs.rate < 1); } return; }
   if (t === dlg) return dlg.close(); if (!a) return;
   switch (a.act) {
-    case 'quit': return quit(); case 'dlg-x': return dlg.close(); case 'display': return settings();
+    case 'quit': return quit(); case 'leave': dlg.close(); return leave(); case 'dlg-x': return dlg.close(); case 'display': return settings();
     case 'slow': prefs.rate = prefs.rate < 1 ? 1 : .8; savePrefs(); { const q = $('[data-act=slow]'); q.innerHTML = ic(prefs.rate < 1 ? 'slow' : 'speed'); q.setAttribute('aria-pressed', prefs.rate < 1); } return toast(prefs.rate < 1 ? 'Slow speech' : 'Normal speech');
     case 'again': return playUnit(by[a.u], a.a); case 'review': return review(dueWords());
     case 'dl': return download(); case 'dl-stop': return stopDl?.();
@@ -554,16 +684,29 @@ document.addEventListener('click', e => {
     case 'install': askInstall?.prompt(); askInstall = null; return drawOff();
     case 'sz': prefs.size = Math.max(.8, Math.min(1.5, +(prefs.size + +a.v).toFixed(2))); return savePrefs();
     case 'out': return saveFile(); case 'in': return loadFile();
-    case 'wipe': return openDlg('Start again?', '<p>This clears your finished steps and reviewed words on this device. It cannot be undone.</p><div class="acts" style="margin-top:16px"><button class="btn main" data-act="wipe-yes">Clear my progress</button><button class="btn quiet" data-act="dlg-x">Keep it</button></div>');
+    case 'wipe': return openDlg('Start again?', `<p>This clears ${student().name ? esc(student().name) + '’s' : 'your'} finished steps, test scores and reviewed words on this device. It cannot be undone.</p><div class="acts" style="margin-top:16px"><button class="btn main" data-act="wipe-yes">Clear my progress</button><button class="btn quiet" data-act="dlg-x">Keep it</button></div>`);
     case 'wipe-yes': P = fresh(); save(); dlg.close(); location.hash = '#home'; return route();
-    case 'fc-open': return drawCard(true); case 'fc-new': return dealCards();
-    case 'fc-yes': case 'fc-no': { const x = fcQ.shift(); grade(x, a.act === 'fc-yes', true); if (a.act === 'fc-no') fcQ.push(x); save(); return drawCard(false); }
+    case 'fc-new': return deal(); case 'fc-again': return deal(FC.again); case 'fc-yes': return rateCard(true); case 'fc-no': return rateCard(false);
+    case 'fc-kind': FC.kind = a.v; return deal(); case 'fc-first': FC.first = FC.first === 'ur' ? 'en' : 'ur'; return deal();
+    case 'fc-rule': { const x = FC.q[FC.i].x; return openDlg('How it works', `<div class="tips">${x.un.tips.map(t => `<p class="tip">${tip(t)}</p>`).join('')}</div>`); }
+    case 'print': return print(); case 'who': return studentsDlg();
+    case 'who-is': whoIs(a.v); dlg.close(); route(); return toast(`${student().name || 'This student'} is learning now.`);
+    case 'who-name': { const x = ST.list.find(z => z.id === a.v), n = $('#nm'); n.value = x.name; n.dataset.id = x.id; n.focus(); $('[data-act=who-add]').textContent = 'Save'; $('label[for=nm]').textContent = 'New name'; return; }
+    case 'who-add': { const n = $('#nm'), v = n.value.trim(); if (!v) return n.focus(); const x = n.dataset.id ? ST.list.find(z => z.id === n.dataset.id) : ST.list.length === 1 && !student().name ? student() : null;
+      if (x) { x.name = v; saveST(); } else { const id = Date.now().toString(36); ST.list.push({ id, name: v }); whoIs(id); } dlg.close(); return route(); }
+    case 'who-del': { const x = ST.list.find(z => z.id === a.v); return openDlg(`Remove ${esc(x.name || 'this student')}?`, `<p>Their scores and progress on this device will be deleted. This cannot be undone.</p><div class="acts" style="margin-top:16px"><button class="btn main" data-act="who-gone" data-v="${x.id}">Remove</button><button class="btn quiet" data-act="who">Keep</button></div>`); }
+    case 'who-gone': { try { localStorage.removeItem(pkey(a.v)); } catch {} ST.list = ST.list.filter(z => z.id !== a.v); if (ST.me === a.v) { ST.me = ST.list[0].id; P = loadP(); } saveST(); dlg.close(); return route(); }
   }
 });
 document.addEventListener('input', e => { if (e.target.id === 'wq') drawWords(e.target.value); });
-document.addEventListener('change', e => { if (e.target.id === 'fcs') dealCards(); });
+document.addEventListener('change', e => { if (e.target.id === 'fcs') { FC.from = e.target.value; if (by[FC.from]?.story && (FC.kind === 'w' || FC.kind === 'g')) FC.kind = 'all'; deal(); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !pop.hidden) return closePop();
+  if (e.target.id === 'nm' && e.key === 'Enter') { e.preventDefault(); return $('[data-act=who-add]').click(); }
+  if (play.hidden && !dlg.open && $('#flip') && !/^(INPUT|SELECT)$/.test(e.target.tagName)) {
+    if ((e.key === ' ' || e.key === 'Enter') && (!FC.open || !e.target.closest?.('button,a'))) { e.preventDefault(); return FC.open ? rateCard(true) : flipCard(); }
+    if (FC.open && (e.key === '1' || e.key === 'ArrowLeft')) return rateCard(false); if (FC.open && (e.key === '2' || e.key === 'ArrowRight')) return rateCard(true);
+  }
   if (play.hidden || dlg.open || e.ctrlKey || e.metaKey || e.altKey) return;
   if (/^[1-9]$/.test(e.key)) { const b = keyed().find(b => b.dataset.k === e.key); if (b) { e.preventDefault(); b.click(); } }
   else if ((e.key === ' ' || e.key === 'r') && !/^(BUTTON|A|INPUT|SELECT)$/.test(document.activeElement?.tagName)) { const b = $('.say', stage); if (b) { e.preventDefault(); b.click(); } }
@@ -574,5 +717,5 @@ addEventListener('scroll', closePop, { passive: true });
 
 if (!B && 'serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 route(); checkOff();
-window.UPC = { U, plan, P: () => P, start, K: { meet, hunt, which, readPic, hearPic, hearText, match, tips, gap, build, spell, speak, story } }; // for tests
+window.UPC = { U, plan, testPlan, testLen, P: () => P, start, T, K: { meet, hunt, which, readPic, hearPic, hearText, match, tips, gap, build, spell, speak, story } }; // for tests
 })();
