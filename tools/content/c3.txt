@@ -4,11 +4,11 @@ T Swap **ہے** for **تھا** and "he does" becomes "he used to do": **وہ ک�
 W گاؤں=village=🏘️
 W اونٹ=camel=camel
 W بادشاہ=king=king
-W غلام=slave=🙇
+W قینچی=scissors=scissors
 W ڈھونڈنا=to search for=discover
 W پکڑنا=to catch=catch
 W بھاگنا=to run (away)=runner
-W گانا=to sing=🎤
+W توڑنا=to break=🏺
 W پسند کرنا=to like=👍
 W پتنگ=kite=kite
 W بچپن=childhood=swing

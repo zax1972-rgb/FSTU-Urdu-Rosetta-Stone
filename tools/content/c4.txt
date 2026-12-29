@@ -89,7 +89,7 @@ W قریب=near=pos:near
 W کمپنی=company=work
 S جو لڑکا [محنت|سردی|بارش] کرتا ہے وہ کامیاب ہوتا ہے۔=The boy who works hard succeeds.=hardworking+winner
 S وہ گھر [جو|جس|جہاں] پرانا ہے، میرے دادا کا ہے۔=The house which is old is my grandfather's.=oldhouse
-S [جس|جو|جن] آدمی کے پاس گاڑی ہے وہ میرا چچا ہے۔=The man who has a car is my uncle.=uncle+car
+S [جس|جو|جن] آدمی کے پاس گاڑی ہے وہ میرے چچا ہیں۔=The man who has a car is my uncle.=uncle+car
 S [جہاں|جب|جو] درخت ہے وہاں سایہ ہے۔=Where there is a tree, there is shade.=shade
 S [جب|جہاں|جس] سورج نکلتا ہے تب پرندے بولتے ہیں۔=When the sun comes out, the birds sing.=sunrise+bird
 S جو کتاب میز [پر|سے|کو] ہے وہ میری ہے۔=The book which is on the table is mine.=book+table
@@ -138,8 +138,8 @@ S اگر بھوک لگی ہے تو سیب [کھاؤ|پیو|پڑھو]۔=If you ar
 S اگر پیاس لگی ہے تو پانی [پیو|کھاؤ|سنو]۔=If you are thirsty, drink water.=thirsty+water
 S اگر دھوپ [ہوئی|ہوا|ہوئے] تو ہم باغ جائیں گے۔=If it is sunny, we will go to the park.=sunlight+park
 S جلدی چلو [ورنہ|اگر|جو] بس چلی جائے گی۔=Walk quickly, otherwise the bus will go.=runner+bus
-S اگر وہ وقت پر آتا تو ٹرین [ملتی|ملتا|ملے گا]۔=If he had come on time, he would have caught the train.=clock+train
-S اگر میرے پاس پر ہوتے تو مَیں [اڑتا|تیرتا|سوتا]۔=If I had wings, I would fly.=wings@I
+S اگر وہ وقت پر آتا تو اُسے ٹرین [ملتی|ملتا|ملے گا]۔=If he had come on time, he would have caught the train.=clock+train
+S اگر میرے پر ہوتے تو مَیں [اڑتا|تیرتا|سوتا]۔=If I had wings, I would fly.=wings@I
 S اگر تم بیمار ہو تو ڈاکٹر کے پاس [جاؤ|آیا|کھاؤ]۔=If you are ill, go to the doctor.=sick+mdoctor
 == 37|Respect in verbs|احترام (۲)
 T For respected people use special verbs: **فرمانا** instead of کہنا (to say) or کرنا, **تشریف لانا** instead of آنا (to come), **تشریف لے جانا** instead of جانا.
@@ -151,7 +151,7 @@ W عرض کرنا=to say, to an elder=ask
 W ماہِ رمضان=the month of Ramadan=ramadan
 W حضور ﷺ=the Prophet, peace be upon him=madinah
 W خوشبو=perfume, good smell=smell
-W بیوہ=widow=busy
+W اہلیہ=wife (respectful)=wife
 W مولانا=Mawlana (title for a scholar)=imam
 W خدمت=service=help
 S مولانا صاحب [تشریف|خوشبو|خدمت] لائے ہیں۔=Mawlana Sahib has come.=imam+visit
@@ -185,7 +185,7 @@ S لڑکا کرسی پر [بیٹھا|بیٹھی|بیٹھے] ہوا ہے۔=The bo
 S [سوتے|سوتا|سویا] ہوئے بچے کو مت جگاؤ۔=Do not wake the sleeping child.=asleep+🤫
 S لڑکی مسکراتے [ہوئے|ہوا|ہوئی] تحفہ دیتی ہے۔=The girl gives a gift smiling.=girl+🎁
 S بلی دیوار پر [بیٹھی|بیٹھا|بیٹھے] ہوئی ہے۔=The cat is sitting on the wall.=cat+wall
-S کھاتے [ہوئے|ہوا|ہوئی] باتیں مت کرو۔=Do not talk while eating.=eat+🤫
+S پڑھتے [ہوئے|ہوا|ہوئی] باتیں مت کرو۔=Do not talk while studying.=read+🤫
 S دروازہ [کھلا|کھلی|کھلے] ہوا ہے۔=The door is standing open.=open
 == S4|Story: The hare and the tortoise|کہانی: خرگوش اور کچھوا
 S ایک جنگل میں ایک خرگوش رہتا تھا۔=In a forest there lived a hare.=forest+rabbit

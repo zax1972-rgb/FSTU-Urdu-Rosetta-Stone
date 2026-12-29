@@ -137,7 +137,7 @@
 بہن bEhn sister
 بیس biis twenty
 بیمار biimaar ill
-بیوہ bewaa widow
+اہلیہ ahliyaa wife (respectful)
 بیوی biiwii wife
 بیٹا beTaa son
 بیٹھ baiTh sit
@@ -161,7 +161,7 @@
 تمہاری tumhaarii your (f)
 تمہارے tumhaare your (plural)
 تمہیں tumhe~ you, to you
-تو to then, so
+تو to then, so (or, said tū: you, to someone very close)
 توڑا toRaa broke
 تک tak until
 تھا thaa was
@@ -419,7 +419,7 @@
 عید iid Eid
 غالب Gaalib overcoming
 غریب Gariib poor
-غلام Gulaam slave
+قینچی qai~chii scissors
 غور Gaur attention
 غیر Gair not, other
 فائدہ faaidaa benefit
@@ -803,7 +803,7 @@
 گا gaa will
 گاؤں gaao~ village
 گائے gaae cow
-گانا gaanaa to sing; song
+توڑنا toRnaa to break
 گاڑی gaaRii car
 گاڑیاں gaaRiyaa~ cars
 گر gir fall

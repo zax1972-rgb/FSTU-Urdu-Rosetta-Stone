@@ -8,7 +8,7 @@ C=[('chh','cʰ'),('kh','kʰ'),('gh','ɡʰ'),('ch','c'),('jh','ɟʰ'),('Th','ʈʰ
 V=[('aa','aː'),('ii','iː'),('uu','uː'),('ai','ɛ'),('au','ɔː'),('a','ʌ'),('i','ɪ'),('u','ʊ'),('e','eː'),('E','ɛ'),('o','oː')]
 WEAK=set('hai ho haa~ hai~ huu~ kaa kii ke ko se me~ par ne to aur yaa jo gaa gii ge thaa thii the is us kyaa bhii'.split())
 # written roman where stress or the usual sound needs help
-FIX={'bahut':'bˈɔhʊt','bahutsii':'','sallallaahualaihiwasallam':'səllˈʌllaːhʊ əlˈɛhɪ ʋəsˈʌlləm','allaah':'əllˈaːh','muhammad':'mʊhˈʌmmʌd',"qur'aan":'qʊrʔˈaːn',"in'aam":'ɪnˈaːm','wo':'wˈoː','dho-o':'dʰˈoːʊoː','so-o':'sˈoːʊoː','nahii~':'nahˈiːn','subah':'sˈʊbʌh','jagah':'ɟˈʌɡʌh','wajah':'ʋˈʌɟʌh','chhE':'cʰˈɛː'}
+FIX={'bahut':'bˈɔhʊt','sallallaahualaihiwasallam':'səllˈʌllaːhʊ əlˈɛhɪ ʋəsˈʌlləm','allaah':'əllˈaːh','muhammad':'mʊhˈʌmmʌd',"qur'aan":'qʊrʔˈaːn',"in'aam":'ɪnˈaːm','wo':'wˈoː','dho-o':'dʰˈoːʊoː','so-o':'sˈoːʊoː','nahii~':'nahˈiːn','hai~':'hẽːn','naii':'nˈʌiː','gaii':'ɡˈʌiː','subah':'sˈʊbʌh','jagah':'ɟˈʌɡʌh','wajah':'ʋˈʌɟʌh','chhE':'cʰˈɛː'}
 def parse(w):
     out=[];i=0
     while i<len(w):
@@ -25,7 +25,7 @@ def parse(w):
                 raise ValueError(w[i:])
     return out
 def ipa(w):
-    if w in FIX and FIX[w]: return FIX[w]
+    if w in FIX: return FIX[w]
     s=parse(w);vi=[k for k,x in enumerate(s) if x[0]=='V'];n=len(vi)
     def weight(j):
         a=s[vi[j]][1];L=2 if len(a)==2 or a in'eo' else 1

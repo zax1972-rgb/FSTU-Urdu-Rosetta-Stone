@@ -341,7 +341,7 @@ const speak = x => async () => {
         paint('on'); setFoot('', '<b>Listening. Say it now.</b>', 'Skip');
         try {
           const alts = await hearMe(); recog = null; if (me !== run) return; tries++;
-          let best = null; for (const a of alts) { const h = (nrm(a).match(TOK) || []), hit = t.map(w => h.some(v => { const n = nrm(w); return v === n || (n.length > 2 && dist(v, n) <= (n.length > 5 ? 2 : 1)); })); const s = hit.filter(Boolean).length / t.length; if (!best || s > best.s) best = { s, hit, a }; }
+          let best = null; for (const a of alts) { const h = (nrm(a).match(TOK) || []), hit = t.map(w => h.some(v => { const n = nrm(w); const d = dist(v, n); return !d || (d === 1 && (n.length > 3 || (n.length === 3 && v[0] === n[0]))) || (d === 2 && n.length > 6); })); const s = hit.filter(Boolean).length / t.length; if (!best || s > best.s) best = { s, hit, a }; }
           paint(); const p = $('.prompt .ur', stage); let k = 0; $$('.w', p).forEach(w => w.classList.add('sw', best.hit[k++] ? 'good' : 'bad'));
           if (best.s >= .6) { setFoot('good', `<b>${praise()}</b> Heard: ${urx(best.a)}`, 'Next'); }
           else setFoot('bad', `<b>Try again.</b> Heard: ${urx(best.a)}`, tries > 2 ? 'Skip' : '');
