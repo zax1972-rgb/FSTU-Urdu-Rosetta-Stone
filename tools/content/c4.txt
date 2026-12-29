@@ -94,7 +94,7 @@ S [جہاں|جب|جو] درخت ہے وہاں سایہ ہے۔=Where there is a t
 S [جب|جہاں|جس] سورج نکلتا ہے تب پرندے بولتے ہیں۔=When the sun comes out, the birds sing.=sunrise+bird
 S جو کتاب میز [پر|سے|کو] ہے وہ میری ہے۔=The book which is on the table is mine.=book+table
 S وہ لڑکی [جو|جن|جب] لکھ رہی ہے، میری بہن ہے۔=The girl who is writing is my sister.=gwrite
-S مجھے وہ پھل پسند ہیں جو [میٹھے|میٹھا|میٹھی] ہیں۔=I like fruits which are sweet.=strawberry+👍
+S مجھے وہ پھل پسند ہیں جو [میٹھے|میٹھا|میٹھی] ہیں۔=I like fruits which are sweet.=strawberry+like
 S [جن|جس|جو] بچوں کے پاس کتابیں ہیں وہ پڑھیں۔=Those children who have books should read.=lesson
 S جو جانور سب سے لمبا ہے وہ [زرافہ|چوہا|بلی] ہے۔=The animal that is tallest is the giraffe.=giraffe
 == 35|Joining sentences|جملے ملانا
@@ -182,10 +182,10 @@ S بچہ [روتے|رونا|رویا] ہوئے گھر آیا۔=The child came ho
 S لڑکا [دوڑتے|سوتے|پیتے] ہوئے سکول گیا۔=The boy went to school running.=runner@past
 S چلتی [ہوئی|ہوا|ہوئے] گاڑی سے دور رہو۔=Stay away from a moving car.=car+⚠️
 S لڑکا کرسی پر [بیٹھا|بیٹھی|بیٹھے] ہوا ہے۔=The boy is seated on the chair.=sitting
-S [سوتے|سوتا|سویا] ہوئے بچے کو مت جگاؤ۔=Do not wake the sleeping child.=asleep+🤫
-S لڑکی مسکراتے [ہوئے|ہوا|ہوئی] تحفہ دیتی ہے۔=The girl gives a gift smiling.=girl+🎁
+S [سوتے|سوتا|سویا] ہوئے بچے کو مت جگاؤ۔=Do not wake the sleeping child.=asleep+quiet
+S لڑکی مسکراتے [ہوئے|ہوا|ہوئی] تحفہ دیتی ہے۔=The girl gives a gift smiling.=girl+gift
 S بلی دیوار پر [بیٹھی|بیٹھا|بیٹھے] ہوئی ہے۔=The cat is sitting on the wall.=cat+wall
-S پڑھتے [ہوئے|ہوا|ہوئی] باتیں مت کرو۔=Do not talk while studying.=read+🤫
+S پڑھتے [ہوئے|ہوا|ہوئی] باتیں مت کرو۔=Do not talk while studying.=read+quiet
 S دروازہ [کھلا|کھلی|کھلے] ہوا ہے۔=The door is standing open.=open
 == S4|Story: The hare and the tortoise|کہانی: خرگوش اور کچھوا
 S ایک جنگل میں ایک خرگوش رہتا تھا۔=In a forest there lived a hare.=forest+rabbit

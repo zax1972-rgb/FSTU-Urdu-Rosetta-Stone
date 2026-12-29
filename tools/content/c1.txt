@@ -8,8 +8,8 @@ W ڈاکٹر=doctor=mdoctor
 W مالی=gardener=parkkeeper
 W مزدور=worker=worker
 W معمار=builder=build
-W قاضی=judge=👨‍⚖️
-W سپاہی=soldier=💂
+W قاضی=judge=judge
+W سپاہی=soldier=soldier
 W نرس=nurse=fnurse
 W بہادر=brave=brave
 W بیمار=ill=sick
@@ -24,8 +24,8 @@ S مزدور [محنتی|بیمار|نہیں] ہے۔=The worker is hardworking.=
 S لڑکا بیمار [ہے|اور|کیا]۔=The boy is ill.=sick
 S باورچی بیمار [نہیں|کیا|اور] ہے۔=The cook is not ill.=!mcook
 S [کیا|نہیں|اور] مالی چست ہے؟=Is the gardener active?=?parkkeeper
-S جی [ہاں|نہیں|کیا]، سپاہی بہادر ہے۔=Yes, the soldier is brave.=💂
-S جی [نہیں|ہاں|اور]، قاضی غریب نہیں ہے۔=No, the judge is not poor.=!👨‍⚖️
+S جی [ہاں|نہیں|کیا]، سپاہی بہادر ہے۔=Yes, the soldier is brave.=soldier
+S جی [نہیں|ہاں|اور]، قاضی غریب نہیں ہے۔=No, the judge is not poor.=!judge
 S یوسف طاقتور [اور|کیا|نہیں] چست ہے۔=Yusuf is strong and active.=strong+active
 S عمر غریب ہے [لیکن|کیا|نہیں] محنتی ہے۔=Omar is poor but hardworking.=poor+hardworking
 == 2|This and that|یہ اور وہ
@@ -70,8 +70,8 @@ W بھائی=brother=brother=m
 W بہن=sister=sister=f
 W بیوی=wife=wife=f
 W گلی=street=street=f
-W تالا=lock=🔒=m
-W پنکھا=fan=🪭=m
+W تالا=lock=lock=m
+W پنکھا=fan=fan=m
 W بستر=bed=bed=m
 W قالین=carpet=prayermat=m
 W دیوار=wall=wall=f
@@ -81,7 +81,7 @@ S یہ گاڑی [پرانی|نئی|پرانا] ہے۔=This car is old.=old
 S یہ لڑکا [اچھا|اچھی|لڑکی] ہے۔=This boy is good.=boy
 S یہ لڑکی [اچھی|اچھا|لڑکا] ہے۔=This girl is good.=girl
 S گھڑی [بڑی|بڑا|ہے] ہے۔=The clock is big.=clock
-S تالا [چھوٹا|چھوٹی|بڑی] ہے۔=The lock is small.=🔒
+S تالا [چھوٹا|چھوٹی|بڑی] ہے۔=The lock is small.=lock
 S چابی [چھوٹی|چھوٹا|بڑا] ہے۔=The key is small.=key
 S ٹوپی [نئی|نیا|پرانا] ہے۔=The hat is new.=hat
 S گلی [لمبی|لمبا|چھوٹا] ہے۔=The street is long.=street
@@ -118,7 +118,7 @@ T If it does not end in **ا** it never changes: صاف کمرہ، صاف کمر
 T Exceptions to remember: **پانی** (water) is masculine; **ہَوا** (wind) and **دوا** (medicine) are feminine.
 W بڑا=big=big
 W چھوٹا=small=small
-W ٹھنڈا=cold=🧊
+W ٹھنڈا=cold=ice
 W گرم=hot, warm=warm
 W میٹھا=sweet=sweet
 W موٹا=fat, thick=fatcow
@@ -127,7 +127,7 @@ W صاف=clean=clean
 W لمبا=long, tall=tall
 W پانی=water=water
 W ہَوا=wind, air=wind
-W دوا=medicine=💊
+W دوا=medicine=medicine
 W شہد=honey=honey
 W چائے=tea=tea
 S یہ [بڑا|بڑی|بڑے] ہاتھی ہے۔=This is a big elephant.=big
@@ -155,7 +155,7 @@ W شہر=city=makkah
 W مسجد=mosque=masjid
 W مدرسہ=madrasah=jamaah
 W کپڑے=clothes=shirt+trousers
-W پیسے=money=🪙
+W پیسے=money=coins
 W درخت=tree=tree
 W پتا=leaf=leaf
 W رنگ=colour=colour
@@ -295,11 +295,11 @@ W تمہارا=your=pro:you
 W آنکھ=eye=eye
 W کان=ear=👂
 W ہاتھ=hand=hand
-W پاؤں=foot=🦶
+W پاؤں=foot=foot
 W دل=heart=heart
-W بال=hair=🧔
-W دشمن=enemy=😠
-W تحفہ=gift=🎁
+W بال=hair=hair
+W دشمن=enemy=enemy
+W تحفہ=gift=gift
 W کالا=black=black
 W نیلا=blue=blue
 S یہ [میرا|میری|میرے] گھر ہے۔=This is my house.=house@I
@@ -310,7 +310,7 @@ S یہ [اُس|وہ|اُن] کا قلم ہے۔=This is his pen.=pen@he
 S یہ [اُن|اُس|وہ] کا باغ ہے۔=This is their garden.=garden@they
 S یہ [آپ|تم|مَیں] کی گاڑی ہے۔=This is your car.=car@aap
 S [میرے|میرا|میری] ہاتھ صاف ہیں۔=My hands are clean.=hand*2@I
-S یہ تحفہ [تمہارے|تمہارا|تمہاری] لیے ہے۔=This gift is for you.=🎁@you
+S یہ تحفہ [تمہارے|تمہارا|تمہاری] لیے ہے۔=This gift is for you.=gift@you
 S بلی [میرے|میرا|میری] ساتھ ہے۔=The cat is with me.=cat@I
 S اُس کی آنکھیں [نیلی|نیلا|نیلے] ہیں۔=His eyes are blue.=blue+eye
 == 12|To have|پاس ہونا
@@ -318,7 +318,7 @@ T For things you own use **کے پاس**: **میرے پاس گاڑی ہے** is "
 T For family, body parts and property use **کا، کی، کے**: **میرے دو بھائی ہیں**. For feelings and illness use **کو**: **احمد کو بخار ہے**.
 W بخار=fever=🤒
 W زکام=a cold=🤧
-W درد=pain=🤕
+W درد=pain=pain
 W ضرورت=need=thirsty+water
 W شوق=keen interest=read
 W ڈر=fear=scared
@@ -332,7 +332,7 @@ W روپے=rupees=tag:Rs
 S میرے [پاس|لیے|ساتھ] سائیکل ہے۔=I have a bicycle.=bike@I
 S احمد کے پاس گھڑی [ہے|ہوں|ہیں]۔=Ahmad has a watch.=man+watch
 S فاطمہ کے پاس دو بلیاں [ہیں|ہے|ہو]۔=Fatimah has two cats.=girl+cat*2
-S اُس کے پاس پیسے [نہیں|کیا|اور] ہیں۔=He does not have money.=poor+!🪙
+S اُس کے پاس پیسے [نہیں|کیا|اور] ہیں۔=He does not have money.=poor+!coins
 S لڑکے [کو|کے پاس|کا] بخار ہے۔=The boy has a fever.=sick
 S بچے [کو|کی|پر] ڈر ہے۔=The child has a fear.=scared
 S میرے [دو|پاس|کو] بھائی ہیں۔=I have two brothers.=brother*2@I
@@ -347,7 +347,7 @@ S گھر کے پاس ایک بڑا باغ ہے۔=Near the house there is a big g
 S باغ میں ایک پرانا درخت ہے۔=In the garden there is an old tree.=tree
 S درخت پر دو چھوٹے پرندے ہیں۔=On the tree there are two small birds.=sparrow*2
 S درخت کے نیچے ایک بلی ہے۔=Under the tree there is a cat.=cat
-S بلی بھوکی ہے۔=The cat is hungry.=cat+🍽️
+S بلی بھوکی ہے۔=The cat is hungry.=cateat
 S پرندے خوش نہیں ہیں!=The birds are not happy!=!happy+sparrow
 S یوسف کے پاس دودھ ہے۔=Yusuf has milk.=milk
 S دودھ بلی کے لیے ہے۔=The milk is for the cat.=milk+cat

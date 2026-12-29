@@ -1,19 +1,19 @@
 # All the tenses|تمام زمانے
 == 23|Past habit: used to|ماضی استمراری
 T Swap **ہے** for **تھا** and "he does" becomes "he used to do": **وہ کھیلتا ہے** ← **وہ کھیلتا تھا**.
-W گاؤں=village=🏘️
+W گاؤں=village=village
 W اونٹ=camel=camel
 W بادشاہ=king=king
 W قینچی=scissors=scissors
 W ڈھونڈنا=to search for=discover
 W پکڑنا=to catch=catch
 W بھاگنا=to run (away)=runner
-W توڑنا=to break=🏺
-W پسند کرنا=to like=👍
+W توڑنا=to break=break
+W پسند کرنا=to like=like
 W پتنگ=kite=kite
 W بچپن=childhood=swing
 S بادشاہ محل میں رہتا [تھا|ہے|ہوگا]۔=The king used to live in a palace.=king+palace@past
-S دادا گاؤں میں رہتے [تھے|تھا|تھی]۔=Grandfather used to live in a village.=grandfather+🏘️@past
+S دادا گاؤں میں رہتے [تھے|تھا|تھی]۔=Grandfather used to live in a village.=grandfather+village@past
 S لڑکا پتنگ [اڑاتا|اڑاتی|اڑاتے] تھا۔=The boy used to fly a kite.=kite@past
 S لوگ اونٹ پر سفر [کرتے|کرتا|کرتی] تھے۔=People used to travel by camel.=camel+desert@past
 S دادی کپڑے سیتی [تھیں|تھے|تھا]۔=Grandmother used to sew clothes.=grandmother+sew@past
@@ -58,7 +58,7 @@ W ساتھی=companion, friend=twins
 W لگانا=to plant, put on=plant
 W ٹھیک کرنا=to mend=repair
 W چھینکنا=to sneeze=🤧
-W خاموش=quiet=🤫
+W خاموش=quiet=quiet
 S لڑکا سو رہا [تھا|ہے|ہوگا]۔=The boy was sleeping.=asleep@past
 S لڑکی پڑھ رہی [تھی|تھا|تھے]۔=The girl was reading.=clevergirl@past
 S کسان کھیت میں کام کر رہا [تھا|تھی|تھے]۔=The farmer was working in the field.=mfarmer@past
@@ -99,12 +99,12 @@ W بیٹھو=sit! (friend)=sitting@you
 W بیٹھیے=please sit=sitting@aap
 W آؤ=come! (friend)=visit@you
 W سنو=listen! (friend)=listen@you
-W مت=do not=🚫
+W مت=do not=noentry
 W جواب=answer=answer
 W روشنی=light=lamp
 W محبت=love=heart
 W کبھی نہیں=never=!cal:0
-W صابن=soap=🧼
+W صابن=soap=soap
 W کوشش کرنا=to try=climb
 S بیٹھو! یہ کرسی [تمہارے|آپ کے|میں] لیے ہے۔=Sit! This chair is for you.=chair@you
 S دادا جان، [بیٹھیے|بیٹھو|بیٹھ]۔=Grandfather, please sit.=grandfather+chair
@@ -148,7 +148,7 @@ T Add **ہے** to the past form for "has": **وہ آیا ہے**, he has come (an
 W آیا ہے=has come=guest@now
 W آیا تھا=had come=guest@past
 W کس نے=who (did)=q:who
-W کھو گیا=got lost=🔍
+W کھو گیا=got lost=lost
 W ٹوٹ گیا=broke=🏺
 W چیز=thing=box
 W برتن=dish, pot=plate
@@ -158,7 +158,7 @@ S مہمان [آیا|آئی|آئے] ہے۔=The guest has come.=guest@now
 S مہمان کل آیا [تھا|ہے|ہوگا]۔=The guest had come yesterday.=guest@past
 S لڑکے نے کھانا کھایا [ہے|ہوں|تھی]۔=The boy has eaten the food.=eat@now
 S بچہ سو [گیا|گئی|گئے] ہے۔=The child has gone to sleep.=asleep@now
-S یہ برتن [کس|کون|کیا] نے توڑا؟=Who broke this dish?=?🏺
+S یہ برتن [کس|کون|کیا] نے توڑا؟=Who broke this dish?=?break
 S میری چابی کھو [گئی|گیا|گئے] ہے۔=My key has got lost.=!key@I
 S استاد نے سوال پوچھا [تھا|تھی|تھے]۔=The teacher had asked a question.=explain@past
 S ہم نے مکہ [دیکھا|دیکھی|دیکھے] ہے۔=We have seen Makkah.=makkah@we

@@ -33,7 +33,7 @@ W ہوگی=will be (feminine)=rain@fut
 W تیار=ready=gdressed
 W ناشتہ=breakfast=breakfast
 W سفر=journey=travel
-W شادی=wedding=💍
+W شادی=wedding=wedding
 W دعوت=feast=tasty
 W کامیاب=successful=winner
 W جنت=Paradise=paradise
@@ -112,7 +112,7 @@ W خالہ=aunt (mother's sister)=aunt
 W بیٹا=son=son
 W بیٹی=daughter=daughter
 W ہسپتال=hospital=hospital
-W بہتر=better=👍
+W بہتر=better=better
 S استاد کمرے میں [ہیں|ہے|ہو]۔=The teacher is in the room.=mteacher
 S امام صاحب مسجد میں [ہیں|ہے|ہوں]۔=The imam is in the mosque.=imam+masjid
 S احمد [کے|کا|کی] والد ڈاکٹر ہیں۔=Ahmad's father is a doctor.=boy+mdoctor
@@ -139,13 +139,13 @@ W ملک=country=pakistani
 W کھیل=game=play
 W تیز=fast, sharp=fast
 W مزیدار=tasty=tasty
-W سب سے=most, than all=🥇
+W سب سے=most, than all=medal
 S ہاتھی گھوڑے [سے|کا|پر] بڑا ہے۔=The elephant is bigger than the horse.=elephant>horse
 S چوہا بلی سے [چھوٹا|بڑا|لمبا] ہے۔=The mouse is smaller than the cat.=small<cat
 S گھوڑا کچھوے سے [تیز|موٹا|چھوٹا] ہے۔=The horse is faster than the tortoise.=horse>tortoise
-S زرافہ سب سے [لمبا|چھوٹا|تیز] ہے۔=The giraffe is the tallest.=giraffe+🥇
+S زرافہ سب سے [لمبا|چھوٹا|تیز] ہے۔=The giraffe is the tallest.=giraffe+medal
 S سورج چاند سے [بڑا|چھوٹا|ٹھنڈا] ہے۔=The sun is bigger than the moon.=sun>moon
-S چیتا [سب|بہت|کچھ] سے تیز ہے۔=The cheetah is the fastest.=fast+🥇
+S چیتا [سب|بہت|کچھ] سے تیز ہے۔=The cheetah is the fastest.=fast+medal
 S پہاڑ گھر سے [اونچا|چھوٹا|تیز] ہے۔=The mountain is higher than the house.=mountain>house
 S شہد دودھ سے [میٹھا|ٹھنڈا|سفید] ہے۔=Honey is sweeter than milk.=honey>milk
 S میری بہن مجھ [سے|کو|کا] بڑی ہے۔=My sister is older than me.=sister>boy
@@ -223,8 +223,8 @@ W گود=lap=busy
 W بھیڑ=sheep=sheep
 W چمچ=spoon=🥄
 W ہمیشہ=always=sunrise@habit
-W روکنا=to stop=🛑
-W ڈانٹنا=to scold=😠
+W روکنا=to stop=stop
+W ڈانٹنا=to scold=scold
 S استاد [مجھے|مَیں|میرا] پڑھاتے ہیں۔=The teacher teaches me.=mteacher@I
 S استاد [ہمیں|ہم|ہمارا] پڑھاتے ہیں۔=The teacher teaches us.=lesson@we
 S ماں [اُسے|وہ|اُس] کھلاتی ہے۔=The mother feeds him.=busy@he

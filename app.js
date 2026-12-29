@@ -88,7 +88,8 @@ const pic = (x, label) => Pics.draw(x.p, label ?? x.e);
 const SILENT = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAAAA';
 const snd = {
   el: new Audio(), urls: new Map(), n: 0, un: false, cut: null,
-  unlock() { if (this.un) return; this.un = true; if (this.el.src) return; this.el.src = SILENT; this.el.play().catch(() => { this.un = false; }); },
+  // Safari on iPhone and iPad only lets a sound player start by itself once it has been started inside a tap
+  unlock() { if (this.un) return; this.un = true; if (!this.el.src) this.el.src = SILENT; try { this.el.play().catch(() => {}); } catch {} },
   url(id) {
     if (this.urls.has(id)) return this.urls.get(id);
     const q = (B ? Promise.resolve().then(() => fromB64(B['audio/' + id], 'audio/mpeg')) : fetch(`audio/${id}.mp3`).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })).then(b => URL.createObjectURL(b));
@@ -113,7 +114,7 @@ const snd = {
     btn?.classList.remove('on'); return me === this.n;
   },
 };
-addEventListener('pointerdown', () => snd.unlock(), { capture: true });
+for (const t of ['touchend', 'click', 'keydown']) addEventListener(t, () => snd.unlock(), { capture: true, passive: true });
 const sayB = (x, c = '') => `<button class="say ${c}" data-say="${x.a}" aria-label="Listen">${ic('say')}</button>`;
 
 /* ---------- small helpers ---------- */
