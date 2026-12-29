@@ -1,0 +1,302 @@
+# Yesterday, today, tomorrow|کل، آج، کل
+== 13|Past: was and were|تھا، تھی، تھے
+T Swap the joining word to move into the past: **تھا** (masculine), **تھی** (feminine), **تھے** (masculine plural or respect), **تھیں** (feminine plural).
+T **لڑکا بیمار ہے** the boy is ill. **لڑکا بیمار تھا** the boy was ill.
+W کل=yesterday, tomorrow=day:-1
+W آج=today=day:0
+W اب=now=q:when
+W پہلے=before, first=clock@past
+W رات کو=at night=moon
+W صبح کو=in the morning=morning
+W پولیس=police=mpolice
+W مشغول=busy=busy
+W آسان=easy=easy
+W مشکل=difficult=hard
+W خالی=empty=box
+W پرسکون=calm=calm
+S لڑکا بیمار [تھا|تھی|تھے]۔=The boy was ill.=sick@past
+S لڑکی خوش [تھی|تھا|تھے]۔=The girl was happy.=girl@past
+S لڑکے مشغول [تھے|تھا|تھی]۔=The boys were busy.=player*2@past
+S عورتیں بازار میں [تھیں|تھی|تھے]۔=The women were in the market.=wife*2+market@past
+S امتحان [آسان|خالی|بھوکا] تھا۔=The exam was easy.=test@past
+S ڈبہ [خالی|مشکل|مشغول] تھا۔=The box was empty.=box@past
+S کل بارش [تھی|تھا|تھے]۔=Yesterday there was rain.=rain@past
+S آج دھوپ [ہے|تھی|تھا]۔=Today there is sunshine.=sunlight
+Sm مَیں کل غیر حاضر [تھا|تھی|ہے]۔=Yesterday I was absent. (a boy speaking)=!schoolboy@past
+Sf مَیں گھر میں [تھی|تھا|تھے]۔=I was at home. (a girl speaking)=girl+house@past
+S رات کو چاند [بڑا|بڑی|بڑے] تھا۔=At night the moon was big.=fullmoon@past
+== 14|Future: will be|ہوگا، ہوگی، ہوں گے
+T **ہے** becomes **ہوگا** (masculine), **ہوگی** (feminine) or **ہوں گے** (plural): "will be".
+T **آج بارش ہے** today there is rain. **کل بارش ہوگی** tomorrow there will be rain.
+W ہوگا=will be (masculine)=day:1
+W ہوگی=will be (feminine)=rain@fut
+W تیار=ready=gdressed
+W ناشتہ=breakfast=breakfast
+W سفر=journey=travel
+W شادی=wedding=💍
+W دعوت=feast=tasty
+W کامیاب=successful=winner
+W جنت=Paradise=paradise
+W مسلمان=Muslim=prayer
+W جلدی=soon, quickly=runner
+S کل بارش [ہوگی|ہوگا|تھی]۔=Tomorrow there will be rain.=rain@fut
+S ناشتہ تیار [ہوگا|ہوگی|ہوں گے]۔=Breakfast will be ready.=breakfast@fut
+S بچے خوش [ہوں گے|ہوگا|ہوگی]۔=The children will be happy.=happy*2@fut
+S کل عید [ہوگی|تھی|ہوگا]۔=Tomorrow will be Eid.=eid@fut
+S بازار بند [ہوگا|ہوگی|ہوں گی]۔=The market will be closed.=market@fut
+S لڑکیاں سکول میں [ہوں گی|ہوں گے|ہوگا]۔=The girls will be at school.=schoolgirl*2@fut
+Sm مَیں کل گھر میں [ہوں گا|ہوں گی|ہوں گے]۔=I will be at home tomorrow. (a boy speaking)=boy+house@fut
+S محنتی لڑکا [کامیاب|خالی|بند] ہوگا۔=The hardworking boy will be successful.=winner@fut
+S سفر لمبا [ہوگا|ہوگی|ہوں گے]۔=The journey will be long.=travel@fut
+S چائے گرم [ہوگی|ہوگا|ہوں گے]۔=The tea will be hot.=tea@fut
+S کیا تم کل [حاضر|پانی|دعوت] ہو گے؟=Will you be present tomorrow?=?answer@fut
+== 15|Days and times of day|دن اور وقت
+T Say "on" a day with **کو**: **پیر کو** on Monday. Say "in the morning" with **صبح کو**.
+T **کل** means both yesterday and tomorrow. The joining word tells you which: **کل … تھا** yesterday, **کل … ہوگا** tomorrow. **پرسوں** is two days away, either side.
+W پیر=Monday=cal:1
+W منگل=Tuesday=cal:2
+W بدھ=Wednesday=cal:3
+W جمعرات=Thursday=cal:4
+W جمعہ=Friday=cal:5
+W ہفتہ=Saturday, week=cal:6
+W اتوار=Sunday=cal:7
+W صبح=morning=sunrise
+W دوپہر=afternoon, midday=sun
+W شام=evening=sunset
+W رات=night=moon
+W پرسوں=two days away=day:2
+S آج [جمعہ|پیر|منگل] ہے۔=Today is Friday.=cal:5
+S کل [ہفتہ|بدھ|اتوار] ہوگا۔=Tomorrow will be Saturday.=cal:6@fut
+S کل [جمعرات|جمعہ|پیر] تھی۔=Yesterday was Thursday.=cal:4@past
+S [پیر|اتوار|جمعہ] کو سکول کھلا ہے۔=On Monday the school is open.=cal:1+school
+S اتوار [کو|کا|سے] چھٹی ہے۔=On Sunday there is a holiday.=cal:7+beach
+S [صبح|رات|شام] کو ہَوا ٹھنڈی ہے۔=In the morning the wind is cold.=sunrise+wind
+S دوپہر کو [گرمی|سردی|رات] ہے۔=In the afternoon it is hot.=sun
+S شام کو آسمان [سرخ|سبز|سفید] ہے۔=In the evening the sky is red.=sunset
+S رات [کو|کی|کے] ستارے ہیں۔=At night there are stars.=star+moon
+S جمعے کی نماز [مسجد|بازار|باغ] میں ہے۔=The Friday prayer is in the mosque.=jumuah
+== 15b|Telling the time|وقت
+T **بجے** means "o'clock": **پانچ بجے ہیں**. Half past is **ساڑھے**: ساڑھے پانچ is 5:30. But 1:30 is **ڈیڑھ** and 2:30 is **ڈھائی**.
+T Quarter past is **سوا** and quarter to is **پونے**: سوا چار 4:15, پونے چار 3:45.
+W بجے=o'clock=clk:3:00
+W ساڑھے=half past=clk:5:30
+W سوا=quarter past=clk:4:15
+W پونے=quarter to=clk:3:45
+W ڈیڑھ=half past one=clk:1:30
+W ڈھائی=half past two=clk:2:30
+W منٹ=minute=watch
+W گھنٹہ=hour, bell=clock
+W سبق=lesson=lesson
+S [تین|چار|پانچ] بجے ہیں۔=It is three o'clock.=clk:3:00
+S [سات|آٹھ|چھ] بجے ہیں۔=It is seven o'clock.=clk:7:00
+S [ساڑھے|سوا|پونے] پانچ بجے ہیں۔=It is half past five.=clk:5:30
+S [سوا|پونے|ساڑھے] چار بجے ہیں۔=It is quarter past four.=clk:4:15
+S [پونے|سوا|ساڑھے] چار بجے ہیں۔=It is quarter to four.=clk:3:45
+S [ڈیڑھ|ڈھائی|سوا] بجا ہے۔=It is half past one.=clk:1:30
+S [ڈھائی|ڈیڑھ|پونے] بجے ہیں۔=It is half past two.=clk:2:30
+S سبق نو بجے [ہے|ہیں|کو]۔=The lesson is at nine o'clock.=lesson+clk:9:00
+S ایک گھنٹے میں ساٹھ [منٹ|گھنٹے|دن] ہیں۔=There are sixty minutes in an hour.=clock
+S ناشتہ آٹھ [بجے|منٹ|سال] ہے۔=Breakfast is at eight o'clock.=breakfast+clk:8:00
+== 16|Respect|ادب
+T For an elder, a teacher or anyone respected, use the plural even for one person: **استاد حاضر ہیں**, never ہے.
+T After family names and titles add **صاحب** or **جان**: امام صاحب، دادا جان. Possession becomes plural too: **احمد کے والد**.
+W استاد=teacher=mteacher
+W امام=imam=imam
+W دادا=grandfather (father's father)=grandfather
+W دادی=grandmother (father's mother)=grandmother
+W نانا=grandfather (mother's father)=grandson
+W نانی=grandmother (mother's mother)=granddaughter
+W والد=father (respectful)=father
+W والدہ=mother (respectful)=mother
+W خالہ=aunt (mother's sister)=aunt
+W بیٹا=son=son
+W بیٹی=daughter=daughter
+W ہسپتال=hospital=hospital
+W بہتر=better=👍
+S استاد کمرے میں [ہیں|ہے|ہو]۔=The teacher is in the room.=mteacher
+S امام صاحب مسجد میں [ہیں|ہے|ہوں]۔=The imam is in the mosque.=imam+masjid
+S احمد [کے|کا|کی] والد ڈاکٹر ہیں۔=Ahmad's father is a doctor.=boy+mdoctor
+S میری والدہ گھر میں [ہیں|ہے|ہو]۔=My mother is at home.=mother+house
+S [میرے|میرا|میری] دادا بیمار تھے۔=My grandfather was ill.=grandfather+🤒@past
+S دادی جان [خوش|خوشی|خالی] ہیں۔=Grandmother is happy.=grandmother
+S نانا جان ہسپتال میں [تھے|تھا|ہے]۔=Grandfather was in the hospital.=grandfather+hospital@past
+S آپ کیسے [ہیں|ہو|ہے]؟ مَیں ٹھیک ہوں۔=How are you? I am well.=greet
+S اُن کا بیٹا چھوٹا [ہے|ہیں|ہوں]۔=His son is small.=son
+S حضرت محمد ﷺ اللہ کے رسول [ہیں|ہے|ہو]۔=Muhammad (peace be upon him) is the Messenger of Allah.=madinah
+== 17|Comparison|موازنہ
+T Use **سے** for "than": **ہاتھی بلی سے بڑا ہے**, "elephant cat than big is".
+T Use **سب سے** for "most": **سب سے بڑا**, the biggest. **بھی** adds "even".
+W ہاتھی=elephant=elephant
+W چوہا=mouse=small
+W گھوڑا=horse=horse
+W کچھوا=tortoise=tortoise
+W زرافہ=giraffe=giraffe
+W پہاڑ=mountain=mountain
+W سورج=sun=sun
+W چاند=moon=moon
+W دنیا=world=earth
+W ملک=country=pakistani
+W کھیل=game=play
+W تیز=fast, sharp=fast
+W مزیدار=tasty=tasty
+W سب سے=most, than all=🥇
+S ہاتھی گھوڑے [سے|کا|پر] بڑا ہے۔=The elephant is bigger than the horse.=elephant>horse
+S چوہا بلی سے [چھوٹا|بڑا|لمبا] ہے۔=The mouse is smaller than the cat.=small<cat
+S گھوڑا کچھوے سے [تیز|موٹا|چھوٹا] ہے۔=The horse is faster than the tortoise.=horse>tortoise
+S زرافہ سب سے [لمبا|چھوٹا|تیز] ہے۔=The giraffe is the tallest.=giraffe+🥇
+S سورج چاند سے [بڑا|چھوٹا|ٹھنڈا] ہے۔=The sun is bigger than the moon.=sun>moon
+S چیتا [سب|بہت|کچھ] سے تیز ہے۔=The cheetah is the fastest.=fast+🥇
+S پہاڑ گھر سے [اونچا|چھوٹا|تیز] ہے۔=The mountain is higher than the house.=mountain>house
+S شہد دودھ سے [میٹھا|ٹھنڈا|سفید] ہے۔=Honey is sweeter than milk.=honey>milk
+S میری بہن مجھ [سے|کو|کا] بڑی ہے۔=My sister is older than me.=sister>boy
+S اللہ سب سے [بڑا|بڑی|بڑے] ہے۔=Allah is the greatest.=txt:اللہ
+# Actions|افعال
+== 18|Verbs: what people do|فعل حال
+T Every verb ends in **نا**. Remove it and add **تا** (he), **تی** (she) or **تے** (they, or respect): کھانا ← **کھاتا ہے**.
+T Say "do not" with **نہیں** before the verb. The joining word may then drop off: **وہ نہیں جاتا**.
+W آنا=to come=return
+W جانا=to go=go
+W کھانا=to eat, food=eat
+W پینا=to drink=drink
+W پڑھنا=to read=read
+W لکھنا=to write=write
+W سونا=to sleep=asleep
+W ہنسنا=to laugh=laugh
+W رونا=to cry=cry
+W کھیلنا=to play=play
+W چلنا=to walk=gwalk
+W سننا=to listen=listen
+W دیکھنا=to see=see
+W بولنا=to speak=speak
+W اٹھنا=to get up=wakeup
+W بیٹھنا=to sit=sitting
+S لڑکا کھاتا [ہے|ہیں|ہوں]۔=The boy eats.=eat@habit
+S لڑکا [پیتا|پیتی|پیتے] ہے۔=The boy drinks.=drink@habit
+S لڑکی [لکھتی|لکھتا|لکھتے] ہے۔=The girl writes.=gwrite@habit
+S لڑکا [لکھتا|لکھتی|لکھتے] ہے۔=The boy writes.=write@habit
+S بچے [کھیلتے|کھیلتا|کھیلتی] ہیں۔=The children play.=play@habit
+S بچہ [سوتا|روتا|ہنستا] ہے۔=The child sleeps.=asleep@habit
+S بچہ [ہنستا|روتا|سوتا] ہے۔=The child laughs.=laugh@habit
+S بچہ [روتا|ہنستا|سوتا] ہے۔=The child cries.=cry@habit
+S لڑکی [چلتی|چلتا|چلتے] ہے۔=The girl walks.=gwalk@habit
+Sm مَیں سکول [جاتا|جاتی|جاتے] ہوں۔=I go to school. (a boy speaking)=go@I
+S استاد [آتے|آتا|آتی] ہیں۔=The teacher comes.=mteacher@habit
+S وہ جھوٹ [نہیں|کیا|اور] بولتا۔=He does not tell lies.=!speak@habit
+== 19|Objects|مفعول
+T The object sits between the doer and the action: **لڑکا سیب کھاتا ہے**, "boy apple eats".
+T When the object is a particular person, add **کو**: **ماں بچے کو کھلاتی ہے**, "mother feeds the child".
+W روٹی=bread, chapatti=bread
+W دودھ=milk=milk
+W پھل=fruit=fruits
+W چاول=rice=rice
+W خط=letter=letter
+W سوال=question=ask
+W پکانا=to cook=gcook
+W دھونا=to wash=wash
+W پہننا=to wear=dressed
+W کھولنا=to open=open
+W دینا=to give=generous
+W کھلانا=to feed=feed
+W پڑھانا=to teach=fteacher
+W سینا=to sew=sew
+S لڑکی کھانا [پکاتی|پکاتا|دھوتی] ہے۔=The girl cooks food.=gcook
+S لڑکا ہاتھ [دھوتا|پکاتا|دھوتی] ہے۔=The boy washes his hands.=wash
+S عورت کپڑے [سیتی|سیتا|کھاتی] ہے۔=The woman sews clothes.=sew
+S استانی [سبق|روٹی|پانی] پڑھاتی ہیں۔=The teacher teaches the lesson.=fteacher
+S مالی درخت [لگاتا|پہنتا|کھاتا] ہے۔=The gardener plants trees.=plant
+S آدمی [گاڑی|روٹی|خط] چلاتا ہے۔=The man drives a car.=driver
+S لڑکا [سائیکل|کتاب|دودھ] چلاتا ہے۔=The boy rides a bicycle.=ride
+S لڑکی پودوں [کو|کا|پر] پانی دیتی ہے۔=The girl waters the plants.=water2
+S عورت مرغیوں [کو|سے|میں] دانہ کھلاتی ہے۔=The woman feeds the hens.=feed
+S لڑکا سوال [پوچھتا|پکاتا|پہنتا] ہے۔=The boy asks a question.=ask
+S بچے [قرآن|چاول|کپڑے] پڑھتے ہیں۔=The children read the Quran.=memorise
+== 20|Me, you, him|مجھے، تمہیں، اُسے
+T Object pronouns are short forms of "… کو": **مجھے** me, **ہمیں** us, **تمہیں** you, **آپ کو** you (respectful), **اُسے** him or her, **اُنہیں** them.
+T **اپنا** means the doer's own: **احمد اپنا گھر صاف کرتا ہے**, Ahmad cleans his own house.
+W مجھے=me, to me=pro:I
+W ہمیں=us, to us=pro:we
+W تمہیں=you, to you=pro:you
+W اُسے=him, her=pro:he
+W اُنہیں=them=pro:they
+W اپنا=one's own=box@he
+W گود=lap=busy
+W بھیڑ=sheep=sheep
+W چمچ=spoon=🥄
+W ہمیشہ=always=sunrise@habit
+W روکنا=to stop=🛑
+W ڈانٹنا=to scold=😠
+S استاد [مجھے|مَیں|میرا] پڑھاتے ہیں۔=The teacher teaches me.=mteacher@I
+S استاد [ہمیں|ہم|ہمارا] پڑھاتے ہیں۔=The teacher teaches us.=lesson@we
+S ماں [اُسے|وہ|اُس] کھلاتی ہے۔=The mother feeds him.=busy@he
+S اللہ [ہمیں|مجھے|اُسے] رزق دیتا ہے۔=Allah gives us provision.=fruits@we
+Sm مَیں [تمہیں|تم|تمہارا] پھول دیتا ہوں۔=I give you a flower.=flower@you
+S وہ [اُنہیں|وہ|اُن] پانی دیتا ہے۔=He gives them water.=water@they
+S لڑکا [اپنا|اپنی|اپنے] کمرہ صاف کرتا ہے۔=The boy cleans his own room.=room+broom
+S لڑکی [اپنی|اپنا|اپنے] کتاب پڑھتی ہے۔=The girl reads her own book.=clevergirl
+S آدمی [اپنے|اپنا|اپنی] بچوں سے محبت کرتا ہے۔=The man loves his children.=father+heart
+S دادا [مجھے|مَیں|میرے] کہانی سناتے ہیں۔=Grandfather tells me a story.=grandfather+story
+== 21|How, when and how often|کیسے، کب، کتنی بار
+T Many "-ly" words are a noun plus **سے**: **محنت سے** (with hard work), **آہستہ** slowly, **جلدی سے** quickly.
+T **جب … تو** joins two actions: **جب بارش ہوتی ہے تو ہم گھر میں رہتے ہیں**. For what is generally true use **ہوتا ہے** instead of ہے.
+W آہستہ=slowly=slow
+W تیزی سے=fast=fast
+W غور سے=attentively=listen
+W روزانہ=daily=cal:0@habit
+W کبھی کبھی=sometimes=calm@habit
+W ہر=every=cal:0
+W ایک بار=once=num:1@habit
+W اکثر=often=play@habit
+W وقت پر=on time=clock
+W سردی=winter, cold=snow
+W گرمی=summer, heat=hot
+W تیرنا=to swim=swimmer
+W اڑنا=to fly=fly
+W مدد کرنا=to help=help
+S کچھوا [آہستہ|تیزی سے|اونچا] چلتا ہے۔=The tortoise walks slowly.=tortoise
+S گھوڑا [تیزی|آہستہ|غور] سے دوڑتا ہے۔=The horse runs fast.=horse
+S لڑکا [غور|تیزی|بارش] سے سنتا ہے۔=The boy listens attentively.=listen
+Sm مَیں [روزانہ|کل|پرسوں] قرآن پڑھتا ہوں۔=I read the Quran daily.=memorise@I
+S وہ [ہر|سب|کچھ] جمعے کو مسجد جاتے ہیں۔=They go to the mosque every Friday.=jumuah
+S پرندہ آسمان میں [اڑتا|تیرتا|دوڑتا] ہے۔=The bird flies in the sky.=fly
+S مچھلی پانی میں [تیرتی|اڑتی|چلتی] ہے۔=The fish swims in water.=fish
+S [جب|کب|تب] بارش ہوتی ہے تو ہم گھر میں رہتے ہیں۔=When it rains, we stay at home.=rain+house
+S سردی میں برف [پڑتی|پڑتا|اڑتی] ہے۔=In winter snow falls.=snow
+S لڑکی اپنی دادی کی [مدد|محنت|بارش] کرتی ہے۔=The girl helps her grandmother.=help
+S ٹرین [وقت|رات|بارش] پر آتی ہے۔=The train comes on time.=train+clock
+== 22|Questions about actions|سوالات (۲)
+T Asking about the doer uses **کون**; about a thing **کیا**; about a person as object **کسے** or **کس کو**.
+T **کہاں سے** from where, **کتنی بار** how many times, **کیوں** why, **کیسے** how.
+W کس کو=whom=q:whom
+W کیسے=how=q:how
+W کب تک=until when=q:when
+W کہاں سے=from where=q:where
+W کتنی بار=how many times=q:howmuch
+W بس=bus=bus
+W لوگ=people=crowded
+W رہنا=to live, stay=house@he
+W سیکھنا=to learn=gstudy
+W پوچھنا=to ask=ask
+W بیچنا=to sell=shopkeeper
+W خریدنا=to buy=buy
+S تم کیا [پڑھتے|پڑھتا|پڑھتی] ہو؟ مَیں کہانی پڑھتا ہوں۔=What do you read? I read a story.=read
+S [کون|کیا|کہاں] روتا ہے؟ بچہ روتا ہے۔=Who is crying? The child cries.=cry
+S بلی [کیا|کون|کب] پیتی ہے؟ بلی دودھ پیتی ہے۔=What does the cat drink? The cat drinks milk.=cat+milk
+S تم [کہاں|کون|کیا] رہتے ہو؟=Where do you live?=?house
+S بس [کہاں|کیا|کون] سے آتی ہے؟=Where does the bus come from?=?bus
+S تم سکول [کیسے|کون|کس] جاتے ہو؟ مَیں بس میں جاتا ہوں۔=How do you go to school? I go by bus.=bus+school
+S لڑکا کیوں [ہنستا|کتاب|کمرہ] ہے؟=Why does the boy laugh?=?laugh
+S دکاندار کیا [بیچتا|خریدتا|سیکھتا] ہے؟=What does the shopkeeper sell?=?shopkeeper
+S تم دن میں [کتنی|کتنا|کتنے] بار نماز پڑھتے ہو؟ پانچ بار۔=How many times a day do you pray? Five times.=prayer+num:5
+S لڑکی خط [کس کو|کون|کہاں] لکھتی ہے؟=To whom does the girl write a letter?=gwrite+letter
+== S2|Story: A school day|کہانی: سکول کا دن
+S احمد صبح چھ بجے اٹھتا ہے۔=Ahmad gets up at six in the morning.=wakeup
+S وہ وضو کرتا ہے اور نماز پڑھتا ہے۔=He makes wudu and prays.=wudhu+prayer
+S اُس کی ماں ناشتہ پکاتی ہیں۔=His mother cooks breakfast.=gcook
+S احمد ناشتہ کھاتا ہے اور دودھ پیتا ہے۔=Ahmad eats breakfast and drinks milk.=breakfast+milk
+S پھر وہ سکول جاتا ہے۔=Then he goes to school.=go
+S استاد بچوں کو سبق پڑھاتے ہیں۔=The teacher teaches the children a lesson.=lesson
+S احمد غور سے سنتا ہے اور لکھتا ہے۔=Ahmad listens attentively and writes.=write
+S دوپہر کو بچے باغ میں کھیلتے ہیں۔=In the afternoon the children play in the garden.=play
+S شام کو وہ گھر آتا ہے۔=In the evening he comes home.=return
+S رات کو دادا جان کہانی سناتے ہیں۔=At night Grandfather tells a story.=grandfather+story
+S پھر احمد سوتا ہے۔=Then Ahmad sleeps.=asleep

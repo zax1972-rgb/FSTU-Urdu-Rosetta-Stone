@@ -1,0 +1,354 @@
+# First sentences|پہلے جملے
+== 1|Simple sentences|سادہ جملے
+T Urdu puts the joining word last: **کسان محنتی ہے** is "farmer hardworking is". There is no word for "the" or "a".
+T Put **نہیں** before **ہے** to say "not". Start with **کیا** to ask a yes-or-no question.
+W کسان=farmer=mfarmer
+W باورچی=cook=mcook
+W ڈاکٹر=doctor=mdoctor
+W مالی=gardener=parkkeeper
+W مزدور=worker=worker
+W معمار=builder=build
+W قاضی=judge=👨‍⚖️
+W سپاہی=soldier=💂
+W نرس=nurse=fnurse
+W بہادر=brave=brave
+W بیمار=ill=sick
+W طاقتور=strong=strong
+W محنتی=hardworking=hardworking
+W چست=active=active
+W غریب=poor=poor
+S احمد ڈاکٹر [ہے|نہیں|اور]۔=Ahmad is a doctor.=mdoctor
+S یوسف [کسان|نرس|قاضی] ہے۔=Yusuf is a farmer.=mfarmer
+S فاطمہ نرس [ہے|کیا|لیکن]۔=Fatimah is a nurse.=fnurse
+S مزدور [محنتی|بیمار|نہیں] ہے۔=The worker is hardworking.=worker
+S لڑکا بیمار [ہے|اور|کیا]۔=The boy is ill.=sick
+S باورچی بیمار [نہیں|کیا|اور] ہے۔=The cook is not ill.=!mcook
+S [کیا|نہیں|اور] مالی چست ہے؟=Is the gardener active?=?parkkeeper
+S جی [ہاں|نہیں|کیا]، سپاہی بہادر ہے۔=Yes, the soldier is brave.=💂
+S جی [نہیں|ہاں|اور]، قاضی غریب نہیں ہے۔=No, the judge is not poor.=!👨‍⚖️
+S یوسف طاقتور [اور|کیا|نہیں] چست ہے۔=Yusuf is strong and active.=strong+active
+S عمر غریب ہے [لیکن|کیا|نہیں] محنتی ہے۔=Omar is poor but hardworking.=poor+hardworking
+== 2|This and that|یہ اور وہ
+T **یہ** is "this", for something near. **وہ** is "that", for something further away.
+T Ask about a person with **کون** (who) and about a thing with **کیا** (what). At the start of a sentence **کیا** asks yes or no; in the middle it means "what".
+W آدمی=man=man
+W عورت=lady, woman=wife
+W لڑکا=boy=boy
+W لڑکی=girl=girl
+W بچہ=baby boy, child=babyboy
+W بچی=baby girl=babygirl
+W دوست=friend=mfriends
+W کمرہ=room=room
+W باغ=garden=garden
+W دروازہ=door=door
+W کھڑکی=window=window
+W کرسی=chair=chair
+W میز=table=table
+W الماری=cupboard, shelf=cupboard
+W چابی=key=key
+W سیڑھی=ladder, stairs=ladder
+S یہ دروازہ [ہے|کون|کیا]۔=This is a door.=near:door
+S [وہ|یہ|کون] کھڑکی ہے۔=That is a window.=far:window
+S یہ [کیا|کون|وہ] ہے؟ یہ چابی ہے۔=What is this? This is a key.=near:key
+S یہ [کون|کیا|وہ] ہے؟ یہ لڑکی ہے۔=Who is this? This is a girl.=near:girl
+S وہ [کون|کیا|یہ] ہے؟ وہ ڈاکٹر ہے۔=Who is that? That is a doctor.=far:mdoctor
+S [یہ|وہ|کیا] کرسی ہے۔=This is a chair.=near:chair
+S وہ [کرسی|میز|کھڑکی] ہے۔=That is a chair.=far:chair
+S [کیا|کون|وہ] یہ میز ہے؟=Is this a table?=?table
+S یہ کرسی [نہیں|کیا|کون] ہے، یہ میز ہے۔=This is not a chair, this is a table.=!chair+table
+S یہ لڑکی [محنتی|بیمار|غریب] ہے۔=This girl is hardworking.=gstudy
+S وہ آدمی [طاقتور|بیمار|چست] ہے۔=That man is strong.=far:strong
+== 3|Gender|مذکر اور مؤنث
+T Every Urdu noun is masculine or feminine. Words ending in **ا** or **ہ** are usually masculine. Words ending in **ی** are usually feminine.
+T Some words must simply be learnt: **گھر** is masculine, **کتاب** is feminine. **بھائی** ends in ی but is masculine, because a brother is male.
+W گھر=house=house=m
+W کتاب=book=book=f
+W گاڑی=car=car=f
+W ٹوپی=hat=hat=f
+W گھڑی=watch, clock=clock=f
+W بھائی=brother=brother=m
+W بہن=sister=sister=f
+W بیوی=wife=wife=f
+W گلی=street=street=f
+W تالا=lock=🔒=m
+W پنکھا=fan=🪭=m
+W بستر=bed=bed=m
+W قالین=carpet=prayermat=m
+W دیوار=wall=wall=f
+S یہ گھر بڑا [ہے|نہیں|کون]۔=This house is big.=house
+S یہ گاڑی نئی [ہے|کیا|اور]۔=This car is new.=new
+S یہ گاڑی [پرانی|نئی|پرانا] ہے۔=This car is old.=old
+S یہ لڑکا [اچھا|اچھی|لڑکی] ہے۔=This boy is good.=boy
+S یہ لڑکی [اچھی|اچھا|لڑکا] ہے۔=This girl is good.=girl
+S گھڑی [بڑی|بڑا|ہے] ہے۔=The clock is big.=clock
+S تالا [چھوٹا|چھوٹی|بڑی] ہے۔=The lock is small.=🔒
+S چابی [چھوٹی|چھوٹا|بڑا] ہے۔=The key is small.=key
+S ٹوپی [نئی|نیا|پرانا] ہے۔=The hat is new.=hat
+S گلی [لمبی|لمبا|چھوٹا] ہے۔=The street is long.=street
+== 4|Plurals|جمع
+T Masculine words ending in **ا** or **ہ** change to **ے**: لڑکا ← لڑکے. Other masculine words stay the same: ایک گھر، دو گھر.
+T Feminine words ending in **ی** add **اں**: لڑکی ← لڑکیاں. Other feminine words add **یں**: کتاب ← کتابیں.
+T With a plural, **ہے** becomes **ہیں**.
+W لڑکے=boys=boy*3
+W لڑکیاں=girls=girl*3
+W بچے=children=babyboy+babygirl
+W کتابیں=books=book*3
+W کرسیاں=chairs=chair*3
+W چابیاں=keys=key*3
+W دروازے=doors=door*3
+W گھر=house, houses=house*2
+W میزیں=tables=table*3
+W گاڑیاں=cars=car*3
+W کمرے=rooms=room*3
+W عورتیں=women=wife*3
+S یہ لڑکا [ہے|ہیں|لڑکے]۔=This is a boy.=boy
+S یہ لڑکے [ہیں|ہے|لڑکا]۔=These are boys.=boy*3
+S یہ [کتاب|کتابیں|لڑکے] ہے۔=This is a book.=book
+S یہ [کتابیں|کتاب|لڑکا] ہیں۔=These are books.=book*3
+S یہ [لڑکی|لڑکیاں|لڑکیوں] ہے۔=This is a girl.=girl
+S یہ [لڑکیاں|لڑکی|لڑکے] ہیں۔=These are girls.=girl*3
+S وہ [دروازے|دروازہ|دروازیں] ہیں۔=Those are doors.=far:door*3
+S چابیاں [چھوٹی|چھوٹا|چھوٹے] ہیں۔=The keys are small.=key*3
+S کمرے [صاف|کمرہ|ہے] ہیں۔=The rooms are clean.=room*3
+S احمد اور یوسف دوست [ہیں|ہے|نہیں]۔=Ahmad and Yusuf are friends.=mfriends
+S یہ گاڑیاں ہیں، [کرسیاں|کرسی|گاڑی] نہیں۔=These are cars, not chairs.=car*3+!chair
+== 5|Adjectives|صفت
+T A describing word comes before its noun. If it ends in **ا** it changes to match: بڑا گھر، بڑے گھر، بڑی گاڑی، بڑی گاڑیاں.
+T If it does not end in **ا** it never changes: صاف کمرہ، صاف کمرے.
+T Exceptions to remember: **پانی** (water) is masculine; **ہَوا** (wind) and **دوا** (medicine) are feminine.
+W بڑا=big=big
+W چھوٹا=small=small
+W ٹھنڈا=cold=🧊
+W گرم=hot, warm=warm
+W میٹھا=sweet=sweet
+W موٹا=fat, thick=fatcow
+W دبلا=thin=thincat
+W صاف=clean=clean
+W لمبا=long, tall=tall
+W پانی=water=water
+W ہَوا=wind, air=wind
+W دوا=medicine=💊
+W شہد=honey=honey
+W چائے=tea=tea
+S یہ [بڑا|بڑی|بڑے] ہاتھی ہے۔=This is a big elephant.=big
+S یہ [چھوٹا|چھوٹی|چھوٹے] چوہا ہے۔=This is a small mouse.=small
+S یہ [موٹی|موٹا|موٹے] گائے ہے۔=This is a fat cow.=fatcow
+S یہ [دبلی|دبلا|دبلے] بلی ہے۔=This is a thin cat.=thincat
+S شہد [میٹھا|میٹھی|میٹھے] ہے۔=The honey is sweet.=honey
+S چائے [گرم|ٹھنڈا|میٹھا] ہے۔=The tea is hot.=tea
+S پانی [ٹھنڈا|ٹھنڈی|ٹھنڈے] ہے۔=The water is cold.=water
+S ہَوا [ٹھنڈی|ٹھنڈا|ٹھنڈے] ہے۔=The wind is cold.=wind
+S یہ [پرانا|پرانی|پرانے] گھر ہے۔=This is an old house.=oldhouse
+S یہ [سرخ|پرانا|چھوٹا] سیب ہے۔=This is a red apple.=apple
+S یہ کیسا کمرہ ہے؟ یہ [صاف|موٹا|دبلا] کمرہ ہے۔=What kind of room is this? This is a clean room.=clean
+S یہ [بڑی|بڑا|بڑے] گاڑیاں ہیں۔=These are big cars.=lorry*2
+== 6|Possession|ملکیت
+T Owner first, then **کا**, then the thing: **احمد کا گھر** is "Ahmad's house". Use **کی** if the thing is feminine and **کے** if it is masculine plural.
+T Before کا، کی and کے, a masculine ending **ا** or **ہ** turns into **ے**: لڑکا becomes **لڑکے کا قلم**. Plurals end in **وں**: لڑکوں کی ماں.
+T **وہ** becomes **اُس** and **یہ** becomes **اِس**. "Whose?" is **کس کا**.
+W ماں=mother=mother
+W باپ=father=father
+W قلم=pen=pen
+W سائیکل=bicycle=bike
+W دکان=shop=shop
+W شہر=city=makkah
+W مسجد=mosque=masjid
+W مدرسہ=madrasah=jamaah
+W کپڑے=clothes=shirt+trousers
+W پیسے=money=🪙
+W درخت=tree=tree
+W پتا=leaf=leaf
+W رنگ=colour=colour
+W مہمان=guest=gguest
+S یہ احمد [کا|کی|کے] گھر ہے۔=This is Ahmad's house.=man+house
+S یہ فاطمہ [کی|کا|کے] کتاب ہے۔=This is Fatimah's book.=girl+book
+S یہ لڑکے [کی|کا|کے] سائیکل ہے۔=This is the boy's bicycle.=boy+bike
+S یہ [لڑکی|لڑکے|لڑکا] کا قلم ہے۔=This is the girl's pen.=girl+pen
+S یہ بچے [کے|کا|کی] کپڑے ہیں۔=These are the child's clothes.=babyboy+shirt+trousers
+S گھر [کا|کی|کے] دروازہ بڑا ہے۔=The door of the house is big.=house+door
+S درخت [کے|کا|کی] پتے سبز ہیں۔=The leaves of the tree are green.=tree+leaf
+S یہ شہر [کی|کا|کے] مسجد ہے۔=This is the city's mosque.=masjid
+S یہ [کس|کون|کیا] کی ٹوپی ہے؟=Whose hat is this?=?hat
+S یہ [اُس|وہ|یہ] آدمی کی گاڑی ہے۔=This is that man's car.=far:man+car
+S [اِس|یہ|وہ] دکان کا رنگ اچھا ہے۔=The colour of this shop is nice.=shop
+S لڑکوں [کی|کا|کے] ماں بیمار ہے۔=The boys' mother is ill.=boy*2+mother
+# Where, how many, who|کہاں، کتنے، کون
+== 7|Prepositions|حروفِ جار
+T Where English says "in the room", Urdu says "the room in": **کمرے میں**.
+T Before these words a final **ا** or **ہ** becomes **ے**: ڈبہ gives **ڈبے میں**. Plurals end in **وں**: گھروں میں.
+T Many of them begin with **کے**: کے نیچے (under), کے پاس (near), کے پیچھے (behind).
+W میں=in=pos:in
+W پر=on=pos:on
+W کے نیچے=under=pos:under
+W کے پیچھے=behind=pos:behind
+W کے سامنے=in front of=pos:front
+W کے پاس=near, by=pos:near
+W سے دور=far from=pos:far
+W کے درمیان=between=pos:between
+W کے اندر=inside=nest
+W کے ساتھ=with=ffriends
+W بازار=market=market
+W باورچی خانہ=kitchen=kitchen
+W آسمان=sky=sky
+W پنجرہ=cage=cage
+S گیند ڈبے [میں|پر|سے] ہے۔=The ball is in the box.=pos:in
+S گیند ڈبے [پر|میں|سے] ہے۔=The ball is on the box.=pos:on
+S گیند ڈبے کے [نیچے|پیچھے|پاس] ہے۔=The ball is under the box.=pos:under
+S گیند ڈبے کے [پیچھے|سامنے|نیچے] ہے۔=The ball is behind the box.=pos:behind
+S گیند ڈبے کے [سامنے|پیچھے|اندر] ہے۔=The ball is in front of the box.=pos:front
+S گیند ڈبے کے [پاس|اندر|نیچے] ہے۔=The ball is near the box.=pos:near
+S گیند دو ڈبوں کے [درمیان|اندر|نیچے] ہے۔=The ball is between two boxes.=pos:between
+S گیند ڈبے سے [دور|پاس|میں] ہے۔=The ball is far from the box.=pos:far
+S پرندہ [پنجرے|پنجرہ|پنجروں] میں ہے۔=The bird is in the cage.=cage
+S انڈے گھونسلے [میں|پر|کا] ہیں۔=The eggs are in the nest.=nest
+S لڑکی باورچی خانے [میں|پر|کی] ہے۔=The girl is in the kitchen.=gcook
+S بازار میں [بہت|نہیں|کیا] سے لوگ ہیں۔=There are many people in the market.=market
+S جہاز [سمندر|آسمان|گھر] میں ہے۔=The ship is in the sea.=ship
+S بادل [آسمان|سمندر|پنجرے] میں ہیں۔=The clouds are in the sky.=clouds
+== 8|Questions: where, when, why|سوالات
+T The question word goes where the answer would go, not at the front: **قلم کہاں ہے؟** is "pen where is?"
+T **کہاں** where, **کب** when, **کیوں** why, **کس کے لیے** for whom.
+W کہاں=where=q:where
+W کب=when=q:when
+W کیوں=why=q:why
+W سکول=school=school
+W کھلا=open=open
+W بند=closed=closed
+W کھلونا=toy=toy
+W چھٹی=holiday=beach
+W عید=Eid=eid
+W بارش=rain=rain
+W امتحان=exam=test
+S قلم [کہاں|کب|کیوں] ہے؟ قلم میز پر ہے۔=Where is the pen? The pen is on the table.=pen+table
+S بلی [کہاں|کب|کون] ہے؟ بلی باغ میں ہے۔=Where is the cat? The cat is in the garden.=cat+garden
+S عید [کب|کہاں|کس] ہے؟ عید جمعے کو ہے۔=When is Eid? Eid is on Friday.=eid
+S امتحان [کب|کہاں|کون] ہے؟=When is the exam?=?test
+S دروازہ [کھلا|بند|کھلی] ہے۔=The door is open.=open
+S دروازہ [بند|کھلا|بندہ] ہے۔=The door is closed.=closed
+S سکول [کیوں|کہاں|کون] بند ہے؟=Why is the school closed?=?school
+S بارش کی وجہ [سے|میں|پر] سکول بند ہے۔=The school is closed because of the rain.=rain+school
+S یہ کھلونا کس کے [لیے|پاس|نیچے] ہے؟=Who is this toy for?=?toy
+S یہ کھلونا بچے [کے|کا|کی] لیے ہے۔=This toy is for the child.=toy+babyboy
+S گاڑی [کہاں|کب|کیوں] ہے؟ گاڑی گھر کے سامنے ہے۔=Where is the car? The car is in front of the house.=car+house
+== 9|Numbers|گنتی
+T Numbers come before the noun, and after any number above one the noun is plural: **ایک لڑکا، دو لڑکے**.
+T Add **وں** to mean "all of them": **دونوں** both, **تینوں** all three, **چاروں** all four.
+W ایک=one=num:1
+W دو=two=num:2
+W تین=three=num:3
+W چار=four=num:4
+W پانچ=five=num:5
+W چھ=six=num:6
+W سات=seven=num:7
+W آٹھ=eight=num:8
+W نو=nine=num:9
+W دس=ten=num:10
+W گیارہ=eleven=num:11
+W بارہ=twelve=num:12
+W بیس=twenty=num:20
+W پچاس=fifty=num:50
+W سَو=hundred=num:100
+W ہزار=thousand=num:1000
+S یہ [ایک|دو|تین] سیب ہے۔=This is one apple.=apple
+S یہ [دو|ایک|چار] سیب ہیں۔=These are two apples.=apple*2
+S یہ تین [بلیاں|بلی|بلے] ہیں۔=These are three cats.=cat*3
+S یہ [چار|تین|دو] کتابیں ہیں۔=These are four books.=book*4
+S یہ [پانچ|چھ|چار] انڈے ہیں۔=These are five eggs.=egg*5
+S یہ چھ [پھول|پھولوں|پھولیں] ہیں۔=These are six flowers.=flower*6
+S [دونوں|تینوں|چاروں] لڑکے دوست ہیں۔=Both boys are friends.=mfriends
+S [تینوں|دونوں|چاروں] پرندے چھوٹے ہیں۔=All three birds are small.=sparrow*3
+S ایک ہفتے میں [سات|پانچ|دس] دن ہیں۔=There are seven days in a week.=cal:0
+S ایک سال میں [بارہ|دس|گیارہ] مہینے ہیں۔=There are twelve months in a year.=num:12
+S ہاتھ میں پانچ [انگلیاں|انگلی|انگلیوں] ہیں۔=There are five fingers on a hand.=hand
+== 10|Pronouns|ضمیر
+T Each pronoun has its own joining word: **مَیں ہوں، تم ہو، آپ ہیں، ہم ہیں، وہ ہے**.
+T "You" has three levels: **تو** (very close, or in prayer to Allah), **تم** (friends and younger people) and **آپ** (respect).
+W مَیں=I=pro:I
+W ہم=we=pro:we
+W تم=you (a friend)=pro:you
+W آپ=you (respectful)=pro:aap
+W وہ=he, she, it, they=pro:he
+W بھوکا=hungry=hungry
+W پیاسا=thirsty=thirsty
+W خوش=happy=happy
+W تھکا ہوا=tired=tired
+W حاضر=present=answer
+W غیر حاضر=absent=!answer
+W دفتر=office=desk
+Sm مَیں احمد [ہوں|ہے|ہیں]۔=I am Ahmad.=boy@I
+Sf مَیں فاطمہ [ہوں|ہو|ہے]۔=I am Fatimah.=girl@I
+S ہم دوست [ہیں|ہوں|ہے]۔=We are friends.=mfriends@we
+S تم بہت محنتی [ہو|ہے|ہوں]۔=You are very hardworking.=hardworking@you
+S آپ ڈاکٹر [ہیں|ہو|ہوں]۔=You are a doctor.=mdoctor@aap
+S وہ بیمار [ہے|ہوں|ہو]۔=He is ill.=sick@he
+S [وہ|مَیں|تم] خوش ہیں۔=They are happy.=happy@they
+Sm [مَیں|تم|آپ] بھوکا ہوں۔=I am hungry.=hungry@I
+Sm مَیں [پیاسا|پیاسی|پیاسے] ہوں۔=I am thirsty. (a boy speaking)=thirsty@I
+S کیا [تم|مَیں|آپ] تھکے ہوئے ہو؟=Are you tired?=?tired@you
+S احمد بیمار ہے، [وہ|مَیں|ہم] سکول میں نہیں ہے۔=Ahmad is ill; he is not at school.=sick+!school
+== 11|My, your, his|میرا، تمہارا، اُس کا
+T **میرا** my, **ہمارا** our, **تمہارا** your, **آپ کا** your (respectful), **اُس کا** his or her, **اُن کا** their.
+T The ending matches the thing owned, not the owner: **میرا گھر، میری کتاب، میرے بچے**.
+W میرا=my=pro:I
+W ہمارا=our=pro:we
+W تمہارا=your=pro:you
+W آنکھ=eye=eye
+W کان=ear=👂
+W ہاتھ=hand=hand
+W پاؤں=foot=🦶
+W دل=heart=heart
+W بال=hair=🧔
+W دشمن=enemy=😠
+W تحفہ=gift=🎁
+W کالا=black=black
+W نیلا=blue=blue
+S یہ [میرا|میری|میرے] گھر ہے۔=This is my house.=house@I
+S یہ [میری|میرا|میرے] کتاب ہے۔=This is my book.=book@I
+S یہ [ہمارا|ہماری|ہمارے] سکول ہے۔=This is our school.=school@we
+S یہ [تمہاری|تمہارا|تمہارے] ٹوپی ہے۔=This is your hat.=hat@you
+S یہ [اُس|وہ|اُن] کا قلم ہے۔=This is his pen.=pen@he
+S یہ [اُن|اُس|وہ] کا باغ ہے۔=This is their garden.=garden@they
+S یہ [آپ|تم|مَیں] کی گاڑی ہے۔=This is your car.=car@aap
+S [میرے|میرا|میری] ہاتھ صاف ہیں۔=My hands are clean.=hand*2@I
+S یہ تحفہ [تمہارے|تمہارا|تمہاری] لیے ہے۔=This gift is for you.=🎁@you
+S بلی [میرے|میرا|میری] ساتھ ہے۔=The cat is with me.=cat@I
+S اُس کی آنکھیں [نیلی|نیلا|نیلے] ہیں۔=His eyes are blue.=blue+eye
+== 12|To have|پاس ہونا
+T For things you own use **کے پاس**: **میرے پاس گاڑی ہے** is "near me a car is", so "I have a car".
+T For family, body parts and property use **کا، کی، کے**: **میرے دو بھائی ہیں**. For feelings and illness use **کو**: **احمد کو بخار ہے**.
+W بخار=fever=🤒
+W زکام=a cold=🤧
+W درد=pain=🤕
+W ضرورت=need=thirsty+water
+W شوق=keen interest=read
+W ڈر=fear=scared
+W چچا=uncle=uncle
+W پڑوسی=neighbour=mneighbour
+W والدین=parents=parents
+W کتنا=how much=q:howmuch
+W سال=year=q:when
+W عُمر=age=🎂
+W روپے=rupees=tag:Rs
+S میرے [پاس|لیے|ساتھ] سائیکل ہے۔=I have a bicycle.=bike@I
+S احمد کے پاس گھڑی [ہے|ہوں|ہیں]۔=Ahmad has a watch.=man+watch
+S فاطمہ کے پاس دو بلیاں [ہیں|ہے|ہو]۔=Fatimah has two cats.=girl+cat*2
+S اُس کے پاس پیسے [نہیں|کیا|اور] ہیں۔=He does not have money.=poor+!🪙
+S لڑکے [کو|کے پاس|کا] بخار ہے۔=The boy has a fever.=sick
+S بچے [کو|کی|پر] ڈر ہے۔=The child has a fear.=scared
+S میرے [دو|پاس|کو] بھائی ہیں۔=I have two brothers.=brother*2@I
+S تمہاری عُمر [کتنی|کتنا|کتنے] ہے؟=How old are you?=?🎂
+S زینب پانچ سال [کی|کا|کو] ہے۔=Zainab is five years old.=girl+num:5
+S یہ کتاب [کتنے|کتنی|کتنا] کی ہے؟=How much is this book?=?book
+S یہ کتاب دس روپے [کی|کا|کو] ہے۔=This book is ten rupees.=book+tag:Rs 10
+Sm مجھے پانی [کی|کا|کے] ضرورت ہے۔=I need water.=water@I
+== S1|Story: At home|کہانی: گھر میں
+S یہ یوسف کا گھر ہے۔=This is Yusuf's house.=house
+S گھر کے پاس ایک بڑا باغ ہے۔=Near the house there is a big garden.=garden
+S باغ میں ایک پرانا درخت ہے۔=In the garden there is an old tree.=tree
+S درخت پر دو چھوٹے پرندے ہیں۔=On the tree there are two small birds.=sparrow*2
+S درخت کے نیچے ایک بلی ہے۔=Under the tree there is a cat.=cat
+S بلی بھوکی ہے۔=The cat is hungry.=cat+🍽️
+S پرندے خوش نہیں ہیں!=The birds are not happy!=!happy+sparrow
+S یوسف کے پاس دودھ ہے۔=Yusuf has milk.=milk
+S دودھ بلی کے لیے ہے۔=The milk is for the cat.=milk+cat
+S اب بلی خوش ہے اور پرندے بھی خوش ہیں۔=Now the cat is happy and the birds are happy too.=cat+sparrow+happy

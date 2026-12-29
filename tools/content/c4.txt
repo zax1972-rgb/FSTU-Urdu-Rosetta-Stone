@@ -1,0 +1,200 @@
+# Longer sentences|لمبے جملے
+== 31|Should, can, want, must|چاہیے، سکنا، چاہنا، پڑنا
+T **چاہیے** should: **تمہیں سونا چاہیے**. **سکنا** can: **مَیں تیر سکتا ہوں**. **چاہنا** want: **وہ جانا چاہتا ہے**.
+T **لگنا** starts: **بارش ہونے لگی**. **چکنا** already done: **وہ کھا چکا ہے**. **پڑنا** must: **مجھے جانا پڑے گا**. **دینا** let: **مجھے جانے دو**.
+W چاہیے=should=❗
+W سکنا=can, be able=strong
+W چاہنا=to want=thirsty
+W چکنا=to have already done=winner@past
+W لگنا=to begin=rain@now
+W پیدل=on foot=gwalk
+W لانا=to bring=carry
+W باندھنا=to tie=🪢
+W بھروسہ کرنا=to trust=🤝
+W وقت=time=watch
+W پیغام=message=letter
+S تمہیں روزانہ پانی [پینا|پینے|پیتا] چاہیے۔=You should drink water every day.=drink@you
+S بیمار لڑکے کو آرام کرنا [چاہیے|سکتا|چکا]۔=The ill boy should rest.=sick
+S پرندہ اڑ [سکتا|چاہیے|لگا] ہے۔=The bird can fly.=fly
+S بچہ چل نہیں [سکتا|سکتی|چاہیے]۔=The baby cannot walk.=!babyboy
+S لڑکا پانی پینا [چاہتا|سکتا|چکا] ہے۔=The boy wants to drink water.=thirsty
+S لڑکی حج پر [جانا|جانے|جا] چاہتی ہے۔=The girl wants to go for Hajj.=girl+kabah
+S بارش ہونے [لگی|چکی|سکی]۔=It began to rain.=rain
+S ٹرین جا [چکی|سکی|لگی] ہے۔=The train has already gone.=train@past
+S گاڑی خراب ہے، مجھے پیدل جانا [پڑے گا|چکا|سکا]۔=The car is broken; I will have to go on foot.=old+go
+S ابو مجھے کھیلنے [دیتے|سکتے|چاہتے] ہیں۔=Dad lets me play.=play@I
+S بچے نے رونا [بند|شروع سے|پیدل] کر دیا۔=The child stopped crying.=!cry
+== 32|Passive, and may|مجہول اور مضارع
+T When the doer is not named, use the past form plus **جانا**: **کتاب پڑھی جاتی ہے**, the book is read. **آم کھائے گئے**, the mangoes were eaten.
+T The "may" form drops **گا** from the future: **شاید وہ آئے**, perhaps he may come.
+W شاید=perhaps=🤔
+W شروع=beginning, start=🏁
+W معافی=forgiveness=dua
+W خادم=servant=volunteer
+W خواہش=wish=💭
+W سزا=punishment=⚖️
+W آم=mango=🥭
+W پاکستان=Pakistan=pakistani
+W زبان=language, tongue=language
+W بولا جاتا ہے=is spoken=speak
+W پیا جاتا ہے=is drunk=tea
+S یہاں اردو [بولی|بولا|بولے] جاتی ہے۔=Urdu is spoken here.=speak
+S پاکستان میں چائے بہت [پی|پیا|پیے] جاتی ہے۔=In Pakistan a lot of tea is drunk.=pakistani+tea
+S آم گرمی میں کھائے [جاتے|جاتا|جاتی] ہیں۔=Mangoes are eaten in summer.=🥭
+S یہ مسجد ایک سال میں [بنائی|بنایا|بنائے] گئی۔=This mosque was built in one year.=masjid
+S دروازہ بند کِیا [گیا|گئی|گئے]۔=The door was closed.=closed@past
+S کتاب پڑھی [جائے گی|جائے گا|جاتا ہے]۔=The book will be read.=book@fut
+S شاید کل برف [پڑے|پڑی|پڑا]۔=Perhaps snow may fall tomorrow.=snow@fut
+S اللہ آپ کو صحت [دے|دیا|دیتے]۔=May Allah give you health.=healthy@aap
+S کیا مَیں اندر [آؤں|آئے|آیا]؟=May I come in?=?visit@I
+S خط کل بھیجا [گیا|گئی|گئے] تھا۔=The letter was sent yesterday.=letter@past
+== 33|I know, I like, I feel|مجھے معلوم ہے
+T Some verbs treat the person as the receiver, marked with **کو**: **مجھے معلوم ہے** I know, **اُسے اردو آتی ہے** he knows Urdu, **مجھے بھوک لگی ہے** I feel hungry.
+T Pairs of verbs add colour: **کھا لینا** eat up, **بیٹھ جانا** sit down, **سو جانا** fall asleep, **پھینک دینا** throw away.
+W معلوم ہونا=to know=clever
+W پسند آنا=to be liked=👍
+W یاد آنا=to remember=🧠
+W بھوک لگنا=to feel hungry=hungry
+W پیاس لگنا=to feel thirsty=thirsty
+W سردی لگنا=to feel cold=cold
+W ڈر لگنا=to feel afraid=scared
+W بیٹھ جانا=to sit down=sitting
+W سو جانا=to fall asleep=asleep
+W ہنس پڑنا=to burst out laughing=laugh
+W پھینک دینا=to throw away=throw
+S مجھے جواب [معلوم|بھوک|سردی] ہے۔=I know the answer.=answer@I
+S اُسے اردو [آتی|آتا|جاتی] ہے۔=He knows Urdu.=pakistani+speak
+S بچے کو [بھوک|سردی|نیند] لگی ہے۔=The child is hungry.=hungry
+S لڑکی کو سردی لگ [رہی|رہا|رہے] ہے۔=The girl is feeling cold.=cold
+S لڑکے کو پیاس [لگی|لگا|لگے] تھی۔=The boy was thirsty.=thirsty@past
+S مجھے یہ پھول [پسند|معلوم|بھوک] ہے۔=I like this flower.=flower@I
+S اُسے اندھیرے سے ڈر [لگتا|لگتی|لگتے] ہے۔=He is afraid of the dark.=scared
+S بچہ تھک کر سو [گیا|دیا|لیا]۔=The child got tired and fell asleep.=asleep@past
+S لڑکا کہانی سن کر ہنس [پڑا|دیا گیا|لیا]۔=The boy heard the story and burst out laughing.=laugh@past
+S کرسی پر بیٹھ [جاؤ|لو|دو]۔=Sit down on the chair.=sitting@you
+S اُس نے سارا کھانا کھا [لیا|گیا|پڑا]۔=He ate up all the food.=eat@past
+== 34|Long descriptions|جو … وہ
+T Join a description with **جو** (who, which), then point back with **وہ**: **جو لڑکا محنت کرتا ہے وہ کامیاب ہوتا ہے**.
+T After a preposition جو becomes **جس** (one) or **جن** (many). For place use **جہاں … وہاں**, for time **جب … تب**.
+W جو=who, which=man@he
+W جس=whom, which (one)=q:who
+W جہاں=where, wherever=q:where
+W وہاں=there=far:tree
+W یہاں=here=near:tree
+W تازہ=fresh=lettuce
+W پرنسپل=principal=headteacher
+W سایہ=shade=shade
+W جیل=jail=⛓️
+W قریب=near=pos:near
+W کمپنی=company=work
+S جو لڑکا [محنت|سردی|بارش] کرتا ہے وہ کامیاب ہوتا ہے۔=The boy who works hard succeeds.=hardworking+winner
+S وہ گھر [جو|جس|جہاں] پرانا ہے، میرے دادا کا ہے۔=The house which is old is my grandfather's.=oldhouse
+S [جس|جو|جن] آدمی کے پاس گاڑی ہے وہ میرا چچا ہے۔=The man who has a car is my uncle.=uncle+car
+S [جہاں|جب|جو] درخت ہے وہاں سایہ ہے۔=Where there is a tree, there is shade.=shade
+S [جب|جہاں|جس] سورج نکلتا ہے تب پرندے بولتے ہیں۔=When the sun comes out, the birds sing.=sunrise+bird
+S جو کتاب میز [پر|سے|کو] ہے وہ میری ہے۔=The book which is on the table is mine.=book+table
+S وہ لڑکی [جو|جن|جب] لکھ رہی ہے، میری بہن ہے۔=The girl who is writing is my sister.=gwrite
+S مجھے وہ پھل پسند ہیں جو [میٹھے|میٹھا|میٹھی] ہیں۔=I like fruits which are sweet.=strawberry+👍
+S [جن|جس|جو] بچوں کے پاس کتابیں ہیں وہ پڑھیں۔=Those children who have books should read.=lesson
+S جو جانور سب سے لمبا ہے وہ [زرافہ|چوہا|بلی] ہے۔=The animal that is tallest is the giraffe.=giraffe
+== 35|Joining sentences|جملے ملانا
+T Join two actions by one person with the stem plus **کر**: **وہ وضو کر کے نماز پڑھتا ہے**, he makes wudu and prays. After کرنا use **کر کے**.
+T Other joiners: **اِس لیے** so, **پھر** then, **یا** or, **کیونکہ** because.
+W اِس لیے=so, therefore=➡️
+W کیونکہ=because=q:why
+W پھر=then=⏭️
+W یا=or=🔀
+W نتیجہ=result=test
+W لاپرواہی=carelessness=🤷
+W بہانہ=excuse=🙄
+W خطرہ=danger=⚠️
+W بدلنا=to change=dressed
+W نہانا=to bathe=bath
+S لڑکا [نہا|نہانا|نہاتا] کر کپڑے پہنتا ہے۔=The boy bathes and then gets dressed.=bath+dressed
+S وہ ہاتھ دھو [کر|سے|نے] کھانا کھاتا ہے۔=He washes his hands and eats.=wash+eat
+S احمد وضو کر [کے|کا|کو] نماز پڑھتا ہے۔=Ahmad makes wudu and prays.=wudhu+prayer
+S لڑکا بیمار ہے [اِس لیے|یا|لیکن] سکول نہیں گیا۔=The boy is ill, so he did not go to school.=sick+!school
+S چھتری لاؤ [کیونکہ|یا|پھر] بارش ہو رہی ہے۔=Bring an umbrella because it is raining.=umbrella+rain
+S چائے [یا|کیونکہ|پھر] پانی؟=Tea or water?=?tea+water
+S پہلے سبق پڑھو، [پھر|یا|کیونکہ] کھیلو۔=First read the lesson, then play.=read+play
+S لڑکی مسکرا [کر|کو|کا] سلام کرتی ہے۔=The girl smiles and says salam.=politegirl
+S بلی [دوڑ|دوڑا|دوڑتی] کر درخت پر چڑھ گئی۔=The cat ran and climbed the tree.=cat+tree
+S دکان جا کر روٹی [لاؤ|سوؤ|پڑھو]۔=Go to the shop and bring bread.=shop+bread
+== 36|Conditions: if and then|شرط
+T **اگر** (if) starts the condition and **تو** starts the result: **اگر بارش ہوئی تو ہم گھر میں رہیں گے**.
+T For something that did not happen, both halves take the **تا** ending: **اگر وہ پڑھتا تو کامیاب ہوتا**, if he had studied he would have succeeded.
+W اگر=if=🔀
+W تو=then=➡️
+W ورنہ=otherwise=⚠️
+W ناکام=unsuccessful=☹️
+W بچنا=to be saved, avoid=🛟
+W موقع=chance=🎯
+W صحت مند=healthy=healthy
+W نقصان=harm, loss=📉
+W فائدہ=benefit=📈
+S [اگر|تو|یا] بارش ہوئی تو ہم گھر میں رہیں گے۔=If it rains, we will stay at home.=rain+house
+S اگر تم محنت کرو گے [تو|اگر|یا] کامیاب ہو گے۔=If you work hard, you will succeed.=hardworking+winner
+S اگر بھوک لگی ہے تو سیب [کھاؤ|پیو|پڑھو]۔=If you are hungry, eat an apple.=hungry+apple
+S اگر پیاس لگی ہے تو پانی [پیو|کھاؤ|سنو]۔=If you are thirsty, drink water.=thirsty+water
+S اگر دھوپ [ہوئی|ہوا|ہوئے] تو ہم باغ جائیں گے۔=If it is sunny, we will go to the park.=sunlight+park
+S جلدی چلو [ورنہ|اگر|جو] بس چلی جائے گی۔=Walk quickly, otherwise the bus will go.=runner+bus
+S اگر وہ وقت پر آتا تو ٹرین [ملتی|ملتا|ملے گا]۔=If he had come on time, he would have caught the train.=clock+train
+S اگر میرے پاس پر ہوتے تو مَیں [اڑتا|تیرتا|سوتا]۔=If I had wings, I would fly.=wings@I
+S اگر تم بیمار ہو تو ڈاکٹر کے پاس [جاؤ|آیا|کھاؤ]۔=If you are ill, go to the doctor.=sick+mdoctor
+== 37|Respect in verbs|احترام (۲)
+T For respected people use special verbs: **فرمانا** instead of کہنا (to say) or کرنا, **تشریف لانا** instead of آنا (to come), **تشریف لے جانا** instead of جانا.
+T When you speak to an elder, say **عرض کرنا**. Linking with **زیر** shows possession: **ماہِ رمضان**, the month of Ramadan.
+W فرمانا=to say (respectful)=khutbah
+W تشریف لانا=to come (respectful)=guest
+W تشریف رکھنا=to sit (respectful)=chair@aap
+W عرض کرنا=to say, to an elder=ask
+W ماہِ رمضان=the month of Ramadan=ramadan
+W حضور ﷺ=the Prophet, peace be upon him=madinah
+W خوشبو=perfume, good smell=smell
+W بیوہ=widow=busy
+W مولانا=Mawlana (title for a scholar)=imam
+W خدمت=service=help
+S مولانا صاحب [تشریف|خوشبو|خدمت] لائے ہیں۔=Mawlana Sahib has come.=imam+visit
+S امام صاحب خطبہ ارشاد [فرما|کھا|سو] رہے ہیں۔=The imam is delivering the sermon.=khutbah
+S آپ [تشریف|عرض|خوشبو] رکھیے۔=Please have a seat.=chair@aap
+S اللہ قرآن میں [فرماتا|کھاتا|سوتا] ہے۔=Allah says in the Quran.=mushaf
+S لڑکے نے استاد سے [عرض|تشریف|ارشاد] کِیا۔=The boy said respectfully to the teacher.=ask+mteacher
+S ماہِ رمضان میں مسلمان روزہ [رکھتے|کھاتے|پیتے] ہیں۔=In the month of Ramadan Muslims fast.=ramadan
+S حضور ﷺ سب سے محبت [فرماتے|فرماتا|فرماتی] تھے۔=The Prophet (peace be upon him) used to love everyone.=madinah
+S دادا جان تشریف لے [گئے|گیا|گئی]۔=Grandfather has gone.=grandfather+car
+S لڑکی اپنی نانی کی [خدمت|خوشبو|تشریف] کرتی ہے۔=The girl serves her grandmother.=help
+S جمعے کو خوشبو [لگانا|کھانا|سونا] سنت ہے۔=Wearing perfume on Friday is a sunnah.=jumuah
+== 38|Participles|حالیہ
+T Add **ہوئے** to show the state someone is in: **لڑکا ہنستے ہوئے آیا**, the boy came laughing.
+T The **تا ہوا** form also describes: **چلتی ہوئی گاڑی**, a moving car. **بیٹھا ہوا** is "seated", **کھلا ہوا** is "standing open".
+W ہنستے ہوئے=laughing=laugh
+W روتے ہوئے=crying=cry
+W دوڑتے ہوئے=running=runner
+W سوتا ہوا=sleeping=asleep
+W چلتی ہوئی=moving=train
+W بیٹھا ہوا=seated=sitting
+W کھڑا ہوا=standing=standing
+W بھولنا=to forget=❓
+W کانپنا=to shiver=cold
+W رومال=handkerchief=🤧
+S لڑکا [ہنستے|ہنسنا|ہنسا] ہوئے آیا۔=The boy came laughing.=laugh@past
+S بچہ [روتے|رونا|رویا] ہوئے گھر آیا۔=The child came home crying.=cry@past
+S لڑکا [دوڑتے|سوتے|پیتے] ہوئے سکول گیا۔=The boy went to school running.=runner@past
+S چلتی [ہوئی|ہوا|ہوئے] گاڑی سے دور رہو۔=Stay away from a moving car.=car+⚠️
+S لڑکا کرسی پر [بیٹھا|بیٹھی|بیٹھے] ہوا ہے۔=The boy is seated on the chair.=sitting
+S [سوتے|سوتا|سویا] ہوئے بچے کو مت جگاؤ۔=Do not wake the sleeping child.=asleep+🤫
+S لڑکی مسکراتے [ہوئے|ہوا|ہوئی] تحفہ دیتی ہے۔=The girl gives a gift smiling.=girl+🎁
+S بلی دیوار پر [بیٹھی|بیٹھا|بیٹھے] ہوئی ہے۔=The cat is sitting on the wall.=cat+wall
+S کھاتے [ہوئے|ہوا|ہوئی] باتیں مت کرو۔=Do not talk while eating.=eat+🤫
+S دروازہ [کھلا|کھلی|کھلے] ہوا ہے۔=The door is standing open.=open
+== S4|Story: The hare and the tortoise|کہانی: خرگوش اور کچھوا
+S ایک جنگل میں ایک خرگوش رہتا تھا۔=In a forest there lived a hare.=forest+rabbit
+S اُسے اپنی تیزی پر بہت فخر تھا۔=He was very proud of his speed.=rabbit+winner
+S وہ کچھوے کو دیکھ کر ہنستا تھا کیونکہ کچھوا آہستہ چلتا تھا۔=He used to see the tortoise and laugh, because the tortoise walked slowly.=rabbit+laugh+tortoise
+S ایک دن کچھوے نے کہا: آؤ، ہم دوڑ لگائیں۔=One day the tortoise said: Come, let us have a race.=tortoise+speak
+S خرگوش تیزی سے دوڑا اور بہت آگے نکل گیا۔=The hare ran fast and went far ahead.=rabbit+road
+S اُس نے سوچا: کچھوا بہت دور ہے، مَیں سو سکتا ہوں۔=He thought: the tortoise is very far away, I can sleep.=rabbit+🤔
+S وہ درخت کے سائے میں سو گیا۔=He fell asleep in the shade of a tree.=rabbit+shade
+S کچھوا آہستہ آہستہ چلتا رہا اور نہیں رکا۔=The tortoise kept walking slowly and did not stop.=tortoise+road
+S جب خرگوش جاگا تو کچھوا جیت چکا تھا۔=When the hare woke up, the tortoise had already won.=tortoise+🥇
+S جو محنت کرتا رہتا ہے وہ کامیاب ہوتا ہے۔=Whoever keeps working hard succeeds.=winner

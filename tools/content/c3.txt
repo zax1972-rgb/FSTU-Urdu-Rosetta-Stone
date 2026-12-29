@@ -1,0 +1,220 @@
+# All the tenses|تمام زمانے
+== 23|Past habit: used to|ماضی استمراری
+T Swap **ہے** for **تھا** and "he does" becomes "he used to do": **وہ کھیلتا ہے** ← **وہ کھیلتا تھا**.
+W گاؤں=village=🏘️
+W اونٹ=camel=camel
+W بادشاہ=king=king
+W غلام=slave=🙇
+W ڈھونڈنا=to search for=discover
+W پکڑنا=to catch=catch
+W بھاگنا=to run (away)=runner
+W گانا=to sing=🎤
+W پسند کرنا=to like=👍
+W پتنگ=kite=kite
+W بچپن=childhood=swing
+S بادشاہ محل میں رہتا [تھا|ہے|ہوگا]۔=The king used to live in a palace.=king+palace@past
+S دادا گاؤں میں رہتے [تھے|تھا|تھی]۔=Grandfather used to live in a village.=grandfather+🏘️@past
+S لڑکا پتنگ [اڑاتا|اڑاتی|اڑاتے] تھا۔=The boy used to fly a kite.=kite@past
+S لوگ اونٹ پر سفر [کرتے|کرتا|کرتی] تھے۔=People used to travel by camel.=camel+desert@past
+S دادی کپڑے سیتی [تھیں|تھے|تھا]۔=Grandmother used to sew clothes.=grandmother+sew@past
+S بچے باغ میں کھیلتے [تھے|تھا|ہے]۔=The children used to play in the garden.=play@past
+Sm مَیں بہت [روتا|روتی|روتے] تھا۔=I used to cry a lot. (a boy speaking)=cry@past
+S لڑکی روزانہ [چلتی|چلتا|چلتے] تھی۔=The girl used to walk every day.=gwalk@past
+S بلی چوہے [پکڑتی|پکڑتا|پکڑتے] تھی۔=The cat used to catch mice.=cat+small@past
+S وہ دودھ نہیں [پیتا|پیتی|پیتے] تھا۔=He did not use to drink milk.=!milk@past
+== 24|Happening now|رہا ہے، رہی ہے
+T For what is happening right now, take off **نا** and add **رہا ہے** (he), **رہی ہے** (she) or **رہے ہیں** (they): **لڑکا کھا رہا ہے**.
+W سبزی=vegetable=lettuce
+W پھول=flower=flower
+W دانت=tooth=🦷
+W دوڑنا=to run=runner
+W بنانا=to make=build
+W گرنا=to fall=fall
+W چڑھنا=to climb=climb
+W انتظار کرنا=to wait=wait
+W سمندر=sea=sea
+W ختم کرنا=to finish=winner
+W بادل=cloud=cloud
+S لڑکا کھا [رہا|رہی|رہے] ہے۔=The boy is eating.=eat@now
+S لڑکی لکھ [رہی|رہا|رہے] ہے۔=The girl is writing.=gwrite@now
+S بچے کھیل [رہے|رہا|رہی] ہیں۔=The children are playing.=play@now
+S لڑکا [دوڑ|سو|کھا] رہا ہے۔=The boy is running.=runner@now
+S بچہ [سو|دوڑ|لکھ] رہا ہے۔=The child is sleeping.=asleep@now
+S لڑکا دیوار پر [چڑھ|پی|سو] رہا ہے۔=The boy is climbing the wall.=climb@now
+S بارش ہو [رہی|رہا|رہے] ہے۔=It is raining.=rain@now
+S پتے گر [رہے|رہی|رہا] ہیں۔=The leaves are falling.=fall@now
+S لڑکی باورچی خانے میں کھانا [پکا|پی|سن] رہی ہے۔=The girl is cooking in the kitchen.=gcook@now
+S لڑکا بس کا [انتظار|پانی|سبق] کر رہا ہے۔=The boy is waiting for the bus.=wait@now
+S جہاز اڑ [رہا|رہے|رہی] ہے۔=The aeroplane is flying.=plane@now
+S استاد سبق سمجھا [رہے|رہا|رہی] ہیں۔=The teacher is explaining the lesson.=explain@now
+== 25|Was happening|رہا تھا
+T Combine **رہا** with **تھا**: **لڑکا کھا رہا تھا**, the boy was eating.
+W کھیت=field=grass
+W شاخ=branch=branch
+W گہرا=deep=deep
+W نیند=sleep=asleep
+W ابلنا=to boil=soup
+W ساتھی=companion, friend=twins
+W لگانا=to plant, put on=plant
+W ٹھیک کرنا=to mend=repair
+W چھینکنا=to sneeze=🤧
+W خاموش=quiet=🤫
+S لڑکا سو رہا [تھا|ہے|ہوگا]۔=The boy was sleeping.=asleep@past
+S لڑکی پڑھ رہی [تھی|تھا|تھے]۔=The girl was reading.=clevergirl@past
+S کسان کھیت میں کام کر رہا [تھا|تھی|تھے]۔=The farmer was working in the field.=mfarmer@past
+S پرندہ شاخ پر [بیٹھا|بیٹھی|بیٹھے] تھا۔=The bird was sitting on the branch.=bird@past
+S آدمی گاڑی ٹھیک [کر|سو|پی] رہا تھا۔=The man was mending the car.=repair@past
+S بارش ہو رہی [تھی|تھا|تھے]۔=It was raining.=rain@past
+S لڑکے درخت [لگا|سن|پی] رہے تھے۔=The boys were planting trees.=plant*2@past
+S لڑکا پانی میں [تیر|اڑ|لکھ] رہا تھا۔=The boy was swimming in the water.=swimmer@past
+S شوربا [ابل|سو|دوڑ] رہا تھا۔=The soup was boiling.=soup@past
+S بچہ چھینک [رہا|رہی|رہے] تھا۔=The child was sneezing.=🤧@past
+== 26|Future: will do|کرے گا، کرے گی
+T Take off **نا** and add **ے گا** (he), **ے گی** (she), **یں گے** (they or respect), **وں گا** (I): **وہ آئے گا**.
+T **والا** also shows something about to happen: **وہ آنے والا ہے**, he is about to come.
+W بیچا=sold=shop@past
+W بننا=to become=mpilot@fut
+W غالب آنا=to overcome=strong@fut
+W مانگنا=to ask for=dua
+W کل صبح=tomorrow morning=sunrise@fut
+W چھٹیاں=holidays=beach@fut
+W ملنا=to meet, receive=greet
+W پہنچنا=to arrive=airport
+W واپس آنا=to come back=greturn
+W انعام=prize=winner
+S لڑکا کل [آئے گا|آئے گی|آیا]۔=The boy will come tomorrow.=boy@fut
+S لڑکی کتاب [پڑھے گی|پڑھے گا|پڑھیں گے]۔=The girl will read a book.=clevergirl@fut
+S بچے کھیل [کھیلیں گے|کھیلے گا|کھیلتا]۔=The children will play a game.=play@fut
+Sm مَیں پائلٹ [بنوں گا|بنے گا|بنیں گے]۔=I will become a pilot.=mpilot@I
+S جہاز رات کو [پہنچے گا|پہنچے گی|پہنچا]۔=The plane will arrive at night.=plane+moon@fut
+S ہم عید پر سب سے [ملیں گے|ملے گا|ملتا]۔=We will meet everyone at Eid.=eid@fut
+S کل بارش [ہوگی|تھی|ہوگا] تو چھتری لاؤں گا۔=If there is rain tomorrow, I will bring an umbrella.=umbrella@fut
+S بس [آنے|آنا|آئے] والی ہے۔=The bus is about to come.=bus@fut
+S لڑکے کو انعام [ملے گا|ملے گی|ملا]۔=The boy will receive a prize.=winner@fut
+S کیا آپ چائے [پییں گے|پیے گا|پیا]؟=Will you drink tea?=?tea@fut
+== 27|Commands|حکم
+T To a friend: verb stem plus **و**: **آؤ، بیٹھو**. Respectfully: add **یے**: **آئیے، بیٹھیے**.
+T For "do not" use **مت** with friends and **نہ** when being polite: **مت دوڑو**، **نہ جائیے**.
+W بیٹھو=sit! (friend)=sitting@you
+W بیٹھیے=please sit=sitting@aap
+W آؤ=come! (friend)=visit@you
+W سنو=listen! (friend)=listen@you
+W مت=do not=🚫
+W جواب=answer=answer
+W روشنی=light=lamp
+W محبت=love=heart
+W کبھی نہیں=never=!cal:0
+W صابن=soap=🧼
+W کوشش کرنا=to try=climb
+S بیٹھو! یہ کرسی [تمہارے|آپ کے|میں] لیے ہے۔=Sit! This chair is for you.=chair@you
+S دادا جان، [بیٹھیے|بیٹھو|بیٹھ]۔=Grandfather, please sit.=grandfather+chair
+S دروازہ بند [کرو|سنو|بیٹھو]۔=Close the door.=closed@you
+S کھڑکی [کھولو|پیو|لکھو]۔=Open the window.=openwindow@you
+S ہاتھ [دھوؤ|کھاؤ|پڑھو]۔=Wash your hands.=wash@you
+S سڑک پر [مت|نہیں|کیا] کھیلو۔=Do not play on the road.=!road
+S اپنا سبق [پڑھو|پیو|سوؤ]۔=Read your lesson.=read@you
+S غور سے [سنو|دیکھا|پیو]۔=Listen carefully.=listen@you
+S آپ یہ چائے [پیجیے|کھاؤ|پڑھیے]۔=Please drink this tea.=tea@aap
+S جھوٹ مت [بولو|پیو|اٹھو]۔=Do not tell lies.=!speak@you
+S اپنے والدین کی خدمت [کرو|پیو|سنو]۔=Serve your parents.=parents@you
+== 28|Past tense: who did what|ماضی مطلق
+T Some verbs just take the past form: **لڑکا آیا، لڑکی آئی**. They match the doer.
+T Verbs that act on something need **نے** after the doer, and the verb then matches the object: **لڑکے نے روٹی کھائی** (روٹی is feminine), **لڑکی نے سیب کھایا** (سیب is masculine).
+W آیا=came=return@past
+W گیا=went=go@past
+W کھایا=ate=eat@past
+W پیا=drank=drink@past
+W پڑھا=read=read@past
+W لکھا=wrote=write@past
+W دیکھا=saw=see@past
+W گرا=fell=fall@past
+W یتیم=orphan=orphan
+W قمیض=shirt=shirt
+W توڑا=broke=🏺
+W پالنا=to raise, bring up=zookeeper
+S لڑکا گھر [آیا|آئی|آئے]۔=The boy came home.=return@past
+S لڑکی سکول [گئی|گیا|گئے]۔=The girl went to school.=schoolgirl@past
+S لڑکے نے سیب [کھایا|کھائی|کھائے]۔=The boy ate an apple.=boy+apple@past
+S لڑکے نے روٹی [کھائی|کھایا|کھائے]۔=The boy ate bread.=boy+bread@past
+S لڑکی [نے|کو|سے] دودھ پیا۔=The girl drank milk.=girl+milk@past
+S احمد نے خط [لکھا|لکھی|لکھے]۔=Ahmad wrote a letter.=write+letter@past
+S فاطمہ نے کتاب [پڑھی|پڑھا|پڑھے]۔=Fatimah read a book.=clevergirl@past
+S پتا درخت سے [گرا|گری|پیا]۔=The leaf fell from the tree.=tree+leaf@past
+S ہم [نے|کو|میں] چاند دیکھا۔=We saw the moon.=moon@past
+S ماں نے کھانا [پکایا|پکائی|پکائے]۔=Mother cooked food.=mother+soup@past
+S آدمی نے دو قمیضیں [خریدیں|خریدا|خریدے]۔=The man bought two shirts.=man+shirt*2@past
+== 28b|Has done and had done|چکا، گیا ہے، گیا تھا
+T Add **ہے** to the past form for "has": **وہ آیا ہے**, he has come (and is here). Add **تھا** for "had": **وہ آیا تھا**, he had come.
+W آیا ہے=has come=guest@now
+W آیا تھا=had come=guest@past
+W کس نے=who (did)=q:who
+W کھو گیا=got lost=🔍
+W ٹوٹ گیا=broke=🏺
+W چیز=thing=box
+W برتن=dish, pot=plate
+W خبر=news=magazine
+W ابھی=just now=clock@now
+S مہمان [آیا|آئی|آئے] ہے۔=The guest has come.=guest@now
+S مہمان کل آیا [تھا|ہے|ہوگا]۔=The guest had come yesterday.=guest@past
+S لڑکے نے کھانا کھایا [ہے|ہوں|تھی]۔=The boy has eaten the food.=eat@now
+S بچہ سو [گیا|گئی|گئے] ہے۔=The child has gone to sleep.=asleep@now
+S یہ برتن [کس|کون|کیا] نے توڑا؟=Who broke this dish?=?🏺
+S میری چابی کھو [گئی|گیا|گئے] ہے۔=My key has got lost.=!key@I
+S استاد نے سوال پوچھا [تھا|تھی|تھے]۔=The teacher had asked a question.=explain@past
+S ہم نے مکہ [دیکھا|دیکھی|دیکھے] ہے۔=We have seen Makkah.=makkah@we
+S لڑکی نے انعام [جیتا|جیتی|جیتے] ہے۔=The girl has won a prize.=gwin@now
+S ٹرین چلی [گئی|گیا|گئے] تھی۔=The train had left.=train@past
+== 29|Tense revision|زمانوں کی دہرائی
+T One verb, seven tenses: **کھاتا ہے** eats, **کھاتا تھا** used to eat, **کھا رہا ہے** is eating, **کھا رہا تھا** was eating, **کھائے گا** will eat, **کھایا** ate, **کھایا ہے** has eaten.
+W کھاتا ہے=eats=eat@habit
+W کھا رہا ہے=is eating=eat@now
+W کھایا تھا=had eaten=eat@past
+W کھائے گا=will eat=eat@fut
+W پڑھتی ہے=reads (she)=clevergirl@habit
+W پڑھ رہی ہے=is reading (she)=clevergirl@now
+W پڑھی تھی=had read (she)=clevergirl@past
+W پڑھے گی=will read (she)=clevergirl@fut
+S لڑکا روزانہ پھل [کھاتا ہے|کھائے گا|کھایا تھا]۔=The boy eats fruit daily.=eat@habit
+S لڑکا ابھی پھل [کھا رہا ہے|کھا رہی ہے|کھاتا تھا]۔=The boy is eating fruit right now.=eat@now
+S لڑکے نے کل پھل [کھایا تھا|کھائے گا|کھاتا ہے]۔=The boy had eaten fruit yesterday.=eat@past
+S لڑکا کل پھل [کھائے گا|کھایا|کھا رہا ہے]۔=The boy will eat fruit tomorrow.=eat@fut
+S لڑکی روزانہ خط [لکھتی ہے|لکھے گی|لکھ رہی تھی]۔=The girl writes a letter daily.=gwrite@habit
+S لڑکی ابھی خط [لکھ رہی ہے|لکھتی تھی|لکھ رہا ہے]۔=The girl is writing a letter now.=gwrite@now
+S لڑکی کل رات خط [لکھ رہی تھی|لکھتا تھا|لکھتی ہے]۔=The girl was writing a letter last night.=gwrite@past
+S لڑکی کل صبح خط [لکھے گی|لکھا|لکھے گا]۔=The girl will write a letter tomorrow morning.=gwrite@fut
+== 30|The infinitive|مصدر
+T The **نا** form can be a noun: **سچ بولنا اچھا ہے**, telling the truth is good.
+T Before **سے پہلے، کے بعد، کے لیے** it becomes **نے**: **کھانے سے پہلے**, before eating.
+W سے پہلے=before=clock@past
+W کے بعد=after=clock@fut
+W کے لیے=for, in order to=🎯
+W سچ=truth=✅
+W دھوکہ=deception=🎭
+W گناہ=sin=❌
+W حرام=forbidden=🚫
+W خطرناک=dangerous=⚠️
+W ضروری=necessary=❗
+W سوچنا=to think=🤔
+W وضو=wudu=wudhu
+S نماز پڑھنا [ضروری|حرام|خالی] ہے۔=Praying is necessary.=prayer
+S دھوکہ دینا [گناہ|سچ|آسان] ہے۔=Deceiving is a sin.=🎭
+S سڑک پر کھیلنا [خطرناک|مزیدار|میٹھا] ہے۔=Playing on the road is dangerous.=road+⚠️
+S کھانے سے [پہلے|بعد|لیے] ہاتھ دھوؤ۔=Wash your hands before eating.=wash
+S کھانے کے [بعد|پہلے|نیچے] ہم چائے پیتے ہیں۔=After eating we drink tea.=tea
+S نماز [سے|کو|کا] پہلے وضو کرو۔=Make wudu before the prayer.=wudhu
+S لڑکا پڑھنے کے [لیے|بعد|نیچے] مدرسے جاتا ہے۔=The boy goes to the madrasah to study.=go
+S لڑکی پھل [خریدنے|خریدنا|خریدا] گئی۔=The girl went to buy fruit.=buy
+S پانی [پینا|پینے|پیتا] اچھا ہے۔=Drinking water is good.=drink
+S [سونے|سونا|سوتا] سے پہلے دعا پڑھو۔=Read the dua before sleeping.=asleep
+== S3|Story: The lost key|کہانی: گمشدہ چابی
+S کل شام یوسف گھر آیا۔=Yesterday evening Yusuf came home.=return
+S دروازہ بند تھا۔=The door was closed.=closed
+S اُس کی چابی کھو گئی تھی۔=His key had got lost.=!key
+S اُس نے چابی کو ہر جگہ ڈھونڈا۔=He searched for the key everywhere.=discover
+S بارش ہو رہی تھی اور ہَوا ٹھنڈی تھی۔=It was raining and the wind was cold.=rain
+S یوسف نے دعا مانگی۔=Yusuf made dua.=dua
+S پڑوسی نے کھڑکی سے اُسے دیکھا۔=The neighbour saw him from the window.=openwindow
+S پڑوسی نے کہا: آؤ، ہمارے گھر میں بیٹھو۔=The neighbour said: Come, sit in our house.=mneighbour
+S اُس نے یوسف کو گرم چائے دی۔=He gave Yusuf hot tea.=tea
+S پھر یوسف کو یاد آیا: چابی ٹوپی میں تھی!=Then Yusuf remembered: the key was in the hat!=hat+key
+S دونوں بہت ہنسے۔=They both laughed a lot.=laugh
