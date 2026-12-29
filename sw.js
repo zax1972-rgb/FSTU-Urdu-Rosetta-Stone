@@ -1,7 +1,7 @@
 // Lets the course open without the internet.
 // The app itself is saved on the first visit. Pictures and recordings are saved as they are used,
 // or all at once by the download button on the home page (see "using it offline" in app.js).
-const V = 'd37e5dd040', APP = 'urdu-pictures-app-' + V, MEDIA = 'urdu-pictures-media';
+const V = '361fd9814e', APP = 'urdu-pictures-app-' + V, MEDIA = 'urdu-pictures-media';
 const SHELL = ['./', 'style.css', 'course.js', 'pics.js', 'app.js', 'files.json', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'fonts/noto-nastaliq-urdu-arabic-400-normal.woff2', 'fonts/noto-nastaliq-urdu-arabic-700-normal.woff2', 'fonts/alegreya-sans-latin-400-normal.woff2',
   'fonts/alegreya-sans-latin-700-normal.woff2', 'fonts/alegreya-sans-latin-800-normal.woff2', 'fonts/alegreya-sans-latin-ext-400-normal.woff2', 'fonts/alegreya-sans-latin-ext-700-normal.woff2'];
